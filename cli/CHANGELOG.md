@@ -2,7 +2,7 @@
 
 All notable changes to jvar-verify. Dates are UTC.
 
-## Unreleased
+## 0.6.44 — 2026-12-12
 
 ### Changed
 - The stylesheet shared with the site (`assets/jvar.css`) follows the site's new journal look (2026-12-12): running text and large headings in a serif, the interface in Inter, DOIs and fingerprints in a monospace. A self-contained HTML report carries no font files, so it shows these roles in system fonts (Georgia, Segoe UI, Consolas). No change to any check, status or result.
