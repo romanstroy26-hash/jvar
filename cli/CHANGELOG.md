@@ -2,6 +2,17 @@
 
 All notable changes to jvar-verify. Dates are UTC.
 
+## 0.6.45 — 2026-12-12
+
+JVAR accepts manuscripts in English or Russian (decision of 2026-12-12). A dry run with a Russian manuscript showed two forms that were not read.
+
+### Fixed
+- Inline Russian keywords, abstract and abbreviations ("Ключевые слова: а; б", "Аннотация. текст", "Сокращения: …") are read like "Keywords: …"; before, a Russian manuscript was reported as having no keywords.
+- The Russian heading of the AI-use section that the authors' page asks for ("Использование ИИ", also "Использование искусственного интеллекта", "Заявление об использовании ИИ") is recognised.
+
+### Tests
+- Russian inline forms, Russian AI-use headings, a Russian heading that only starts like "ИИ" ("Использование иммунитета"), and a full Russian manuscript with every section found.
+
 ## 0.6.44 — 2026-12-12
 
 ### Changed

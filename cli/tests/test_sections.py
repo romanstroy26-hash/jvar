@@ -86,3 +86,39 @@ def test_numbered_ethics_subsection_stays_in_the_methods():
     assert "The protocol was approved by the board." in sec["methods"]
     assert sec["ethics"] == ["Approved."]
     assert all(i.status == "pass" for i in checks.structure(sec).items if i.label.startswith("Section:"))
+
+
+# Russian manuscripts are accepted (decision of 12.12.2026): the inline forms and the AI-use heading the
+# Russian authors' page asks for were not read before 0.6.45
+@pytest.mark.parametrize("par,key", [
+    ("Ключевые слова: изотерма; GAB; крахмал", "keywords"),
+    ("Аннотация. " + "текст " * 10, "abstract"),
+    ("Сокращения: ГАБ — уравнение Гуггенхайма — Андерсона — де Бура", "abbreviations"),
+    ("Abbreviations: GAB, Guggenheim–Anderson–de Boer", "abbreviations"),
+    ("Keywords: sorption; GAB; starch", "keywords"),
+])
+def test_inline_forms(par, key):
+    assert list(sections.split([par])) == ["front", key]
+
+
+@pytest.mark.parametrize("heading", ["Использование ИИ", "5. Использование искусственного интеллекта",
+                                     "Заявление об использовании ИИ", "Использование генеративного ИИ"])
+def test_russian_ai_use_heading(heading):
+    assert sections.classify(heading) == "ai_use"
+
+
+def test_russian_word_starting_like_ai_is_not_the_ai_heading():
+    assert sections.classify("Использование иммунитета") is None
+
+
+def test_russian_manuscript_has_all_sections():
+    paras = ["Изотерма сорбции крахмала", "Аннотация", "Короткая аннотация.", "Ключевые слова: изотерма; GAB; крахмал",
+             "Введение", "Текст " * 10, "Методы", "Текст " * 10, "Результаты и обсуждение", "Текст " * 10,
+             "Заключение", "Коротко.", "Использование ИИ", "Claude проверял формулы; автор проверил все числа.",
+             "Доступность данных", "Таблица приложена.", "Конфликт интересов", "Нет.", "Финансирование", "Нет.",
+             "Список литературы", "1. Ref A. Title. J. 2020;1:1."]
+    sec = sections.split(paras)
+    assert sec["keywords"] == ["изотерма; GAB; крахмал"]
+    assert sec["ai_use"] == ["Claude проверял формулы; автор проверил все числа."]
+    kw = next(i for i in checks.structure(sec).items if i.label == "Keywords")
+    assert kw.status == "pass"

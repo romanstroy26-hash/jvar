@@ -33,7 +33,9 @@ HEADINGS = {
     "data": r"(availability of data( and materials?)?|data availability( statement)?|(data and )?code availability"
             r"( statement)?|data and code availability( statement)?|data sharing( statement)?|доступность данных( и кода)?)",
     "ai_use": r"(use of (generative )?ai.*|ai (use|disclosure).*|.*generative ai.*|"
-              r"декларация об использовании искусственного интеллекта)",
+              r"декларация об использовании искусственного интеллекта|"
+              # the section JVAR asks for in a Russian manuscript (authors.html): "Использование ИИ"
+              r"(заявление об |декларация об )?использовани[еия] (ии|искусственного интеллекта|генеративного ии)\b.*)",
     "funding": r"(funding( statement| information| sources?| details)?|sources? of funding|financial support|"
                r"финансирование|источник финансирования)",
     "competing": r"(conflicts? of interests?.*|competing interests?.*|(declaration of )?(competing|conflicting) interests?.*|"
@@ -82,9 +84,12 @@ def split(paragraphs: list[str]) -> dict[str, list[str]]:
         if key in _SUBSECTION_ONLY and cur in _BODY and re.match(r"^\s*\d+\.\d+", par):
             key = None
         # inline "Keywords: a; b" or "Abstract. text" forms
-        m = re.match(r"^\s*(abstract|key ?words?|abbreviations)\s*[:.]?\s+(.+)$", par, re.I)
+        # and the Russian "Ключевые слова: а; б", "Аннотация. текст"
+        m = re.match(r"^\s*(abstract|key ?words?|abbreviations|аннотация|ключевые слова|сокращения)\s*[:.]?\s+(.+)$",
+                     par, re.I)
         if m and (len(par) > 40 or ":" in par):
-            k = {"abs": "abstract", "key": "keywords"}.get(m.group(1).lower()[:3], "abbreviations")
+            w = m.group(1).lower()
+            k = "abbreviations" if w.startswith(("abb", "сок")) else "keywords" if w[0] in "kк" else "abstract"
             out.setdefault(k, []).append(m.group(2))
             cur = k
             continue
