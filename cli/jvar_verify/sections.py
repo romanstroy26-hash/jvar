@@ -26,7 +26,9 @@ HEADINGS = {
     "conclusion": r"(conclusions?(,? (and |& )?[\w ,-]{1,60})?|discussions?,? (and |& )?conclusions?([\w ,&-]{1,50})?|"
                   r"concluding remarks|final (remarks|considerations)|"
                   r"summary and conclusions?|future prospects? and conclusions?|заключение|выводы)",
-    "references": r"references|bibliography|literature cited|литература|список литературы|список источников",
+    # student works: "Список использованных источников", "Список использованной литературы", "Библиографический список"
+    "references": r"references|bibliography|literature cited|литература|список (?:использованн(?:ых|ой) )?(?:литературы|"
+                  r"источников)( и литературы)?|библиографический список|использованные источники",
     # "Disclosure" (Dove Medical Press) holds the conflict-of-interest statement, sometimes funding: a declaration
     # section whose wording decides what it states
     "declarations": r"declarations?|disclosures?",

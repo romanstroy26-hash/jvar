@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>JVAR — тест проверки для преподавателей в браузере</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem}.ok{color:#15803d}.no{color:#b91c1c}pre{white-space:pre-wrap}</style></head>
+<body>
+<h1>Проверка для преподавателей: тест в браузере</h1>
+<p>Три синтетические работы (<a href="ivanov.docx">ivanov.docx</a>, <a href="petrov.docx">petrov.docx</a>, <a href="sidorova.docx">sidorova.docx</a>; те же две последние в PDF: <a href="petrov.pdf">petrov.pdf</a>, <a href="sidorova.pdf">sidorova.pdf</a>) проверяются той же программой, что на странице <a href="../../teachers.html">«Преподавателям»</a>, без запросов к реестрам. Первый запуск загружает Pyodide (около 15 МБ).</p>
+<p id="sum">Идёт проверка…</p>
+<ul id="res"></ul>
+<pre id="log"></pre>
+<script src="../../assets/teach.js?v=0.6.1"></script>
+<script>
+const log = (...a) => { document.getElementById("log").textContent += a.join(" ") + "\n"; };
+const res = [], t0 = performance.now(), got = {};
+const check = (name, ok, detail) => { res.push(ok); document.getElementById("res").insertAdjacentHTML("beforeend", `<li class="${ok ? "ok" : "no"}">${ok ? "пройден" : "НЕ пройден"}: ${name}${ok ? "" : " — " + detail}</li>`); };
+const w = new Worker("../../assets/teach-worker.js?v=0.6.1", { type: "module" });
+const names = ["ivanov", "petrov", "sidorova"];
+w.onmessage = async (e) => {
+  const m = e.data, t = ((performance.now() - t0) / 1000).toFixed(1) + " с";
+  if (m.type === "progress") log(t, m.stage);
+  if (m.type === "error") { log(t, "ошибка", m.message); check("без ошибок", false, m.message); }
+  if (m.type === "ready") {
+    log(t, "jvar-verify", m.version);
+    for (const n of names) { const b = await (await fetch(n + ".docx")).arrayBuffer(); w.postMessage({ type: "analyse", key: n, name: n + ".docx", bytes: b, online: false }, [b]); }
+    for (const n of ["petrov", "sidorova"]) {   // the PDF path of the page: pdf.js text, paragraphs rebuilt, read as .txt
+      const t = await window.JVARTeach.pdfText(new File([await (await fetch(n + ".pdf")).blob()], n + ".pdf"));
+      const b = new TextEncoder().encode(t).buffer;
+      w.postMessage({ type: "analyse", key: n + "-pdf", name: n + ".pdf", bytes: b, as: "txt", online: false }, [b]);
+    }
+  }
+  if (m.type === "work") { got[m.key] = m.work; if (Object.keys(got).length === 5) w.postMessage({ type: "compare", keys: names }); }
+  if (m.type === "matches") {
+    log(t, "готово");
+    const [a, b, c] = names.map((n) => got[n]);
+    check("название работы, а не строка титульного листа", a.title === "Описание изотерм сорбции крахмала моделью GAB", a.title);
+    check("заголовки без строк оглавления", JSON.stringify(a.composition.headings) === JSON.stringify(["Содержание", "Введение", "Глава 1. Обзор литературы", "Глава 2. Расчётная часть", "Заключение", "Список использованных источников"]), JSON.stringify(a.composition.headings));
+    check("таблицы, рисунки, источники", a.composition.tables === 1 && a.composition.figures === 1 && a.composition.references === 3 && a.composition.references_with_doi === 2, JSON.stringify(a.composition));
+    check("заявление об ИИ найдено у Иванова и не найдено у Петрова", a.ai_use.found && !b.ai_use.found, `${a.ai_use.found} ${b.ai_use.found}`);
+    check("следы чат-бота у Петрова с цитатами", JSON.stringify(b.ai_signs.map((s) => s.kind)) === JSON.stringify(["chatbot_reply", "chat_marker", "chatbot_reply"]) && b.ai_signs[0].quote.startsWith("Конечно! Вот"), JSON.stringify(b.ai_signs.map((s) => s.kind)));
+    check("у Иванова и Сидоровой следов нет", a.ai_signs.length === 0 && c.ai_signs.length === 0, `${a.ai_signs.length} ${c.ai_signs.length}`);
+    const pair = m.matches.filter((x) => x.a === "ivanov.docx" && x.b === "petrov.docx");
+    check("общий абзац Иванова и Петрова найден и показан как в тексте", m.matches.length === 1 && pair.length === 1 && pair[0].passages[0].a.includes("от 0,1 до 0,9 [1]."), JSON.stringify(m.matches.map((x) => [x.a, x.b, x.passages.map((p) => p.a)])));
+    const bp = got["petrov-pdf"], sp = got["sidorova-pdf"];
+    check("PDF: список источников найден, 3 записи", bp.composition.references === 3 && sp.composition.references === 1, `${bp.composition.references} ${sp.composition.references}`);
+    check("PDF: те же следы чат-бота, что в Word", JSON.stringify(bp.ai_signs.map((s) => s.kind)) === JSON.stringify(b.ai_signs.map((s) => s.kind)), JSON.stringify(bp.ai_signs.map((s) => s.kind)));
+    check("PDF: те же заголовки, что в Word", JSON.stringify(bp.composition.headings) === JSON.stringify(b.composition.headings), JSON.stringify(bp.composition.headings));
+    check("PDF: название работы", bp.title === b.title && sp.title === c.title, `${bp.title} | ${sp.title}`);
+    const n = res.filter(Boolean).length;
+    document.getElementById("sum").innerHTML = `<b class="${n === res.length ? "ok" : "no"}">Итог: ${n} из ${res.length} тестов пройдено.</b>`;
+  }
+};
+w.postMessage({ type: "init" });
+</script>
+</body></html>

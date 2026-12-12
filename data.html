@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="What leaves your browser in the JVAR bibliography check and what happens to manuscripts sent to the editorial office.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/jvar.css?v=0.6.0">
-<script src="assets/jvar.js?v=0.6.0" defer></script>
+<link rel="stylesheet" href="assets/jvar.css?v=0.6.1">
+<script src="assets/jvar.js?v=0.6.1" defer></script>
 <script>window.goatcounter={path:function(){return location.pathname}}</script>
 <script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -41,7 +41,7 @@
   <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
 </header>
 <main class="doc" id="content">
-  <aside class="doc-rail"><div class="ch-big">CH06</div><details class="toc" open><summary><span lang="en">On this page</span><span lang="ru">На этой странице</span></summary><ul><li><a href="#browser"><span lang="en">Bibliography check</span><span lang="ru">Проверка библиографии</span></a></li><li><a href="#stored"><span lang="en">What is stored</span><span lang="ru">Что хранится</span></a></li><li><a href="#retention"><span lang="en">Retention</span><span lang="ru">Хранение</span></a></li><li><a href="#submissions"><span lang="en">Manuscripts</span><span lang="ru">Рукописи</span></a></li><li><a href="#contact"><span lang="en">Contact</span><span lang="ru">Контакт</span></a></li></ul></details></aside>
+  <aside class="doc-rail"><div class="ch-big">CH06</div><details class="toc" open><summary><span lang="en">On this page</span><span lang="ru">На этой странице</span></summary><ul><li><a href="#browser"><span lang="en">Bibliography check</span><span lang="ru">Проверка библиографии</span></a></li><li><a href="#teachers"><span lang="en">Student papers</span><span lang="ru">Студенческие работы</span></a></li><li><a href="#stored"><span lang="en">What is stored</span><span lang="ru">Что хранится</span></a></li><li><a href="#retention"><span lang="en">Retention</span><span lang="ru">Хранение</span></a></li><li><a href="#submissions"><span lang="en">Manuscripts</span><span lang="ru">Рукописи</span></a></li><li><a href="#contact"><span lang="en">Contact</span><span lang="ru">Контакт</span></a></li></ul></details></aside>
   <article class="doc-body">
 
 <h1><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></h1>
@@ -58,6 +58,9 @@
 <div><span lang="en">Links you open</span><span lang="ru">Ссылки, которые вы открываете</span></div><div><span lang="en">“Open DOI” leads to doi.org and then to the publisher, like any link.</span><span lang="ru">«Открыть DOI» ведёт на doi.org и далее к издателю, как любая ссылка.</span></div>
 </div>
 <p><span lang="en">Requests are sent without cookies and without the address of the page (no Referer). Like any web request they reveal your IP address and browser type to the receiving service, which handles them under its own policy. The checker uses no external AI model.</span><span lang="ru">Запросы отправляются без cookie и без адреса страницы (без Referer). Как любой веб-запрос, они сообщают принимающему сервису ваш IP-адрес и тип браузера; сервис обрабатывает их по своей политике. Проверка не использует внешних моделей ИИ.</span></p>
+
+<h2 id="teachers"><span lang="en">Checking student papers</span><span lang="ru">Проверка студенческих работ</span></h2>
+<p><span lang="en">On the <a href="teachers.html">page for teachers</a> the papers are read in your browser by jvar-verify running in Python for the browser (Pyodide). The papers are not sent anywhere. The page loads Pyodide and the Word reader (python-docx, lxml) from cdn.jsdelivr.net, pypi.org and files.pythonhosted.org the first time, and pdf.js from cdn.jsdelivr.net when a PDF is added, without any data of yours: a PDF is read by pdf.js in the browser too; during the check only DOIs from the reference lists go to the services listed above, and you can switch that off.</span><span lang="ru">На <a href="teachers.html">странице для преподавателей</a> работы читает в вашем браузере jvar-verify, запущенный в Python для браузера (Pyodide). Работы никуда не отправляются. При первом запуске страница загружает Pyodide и чтение файлов Word (python-docx, lxml) с cdn.jsdelivr.net, pypi.org и files.pythonhosted.org, а при добавлении PDF — pdf.js с cdn.jsdelivr.net, без каких-либо ваших данных: PDF тоже читается в браузере; во время проверки в перечисленные выше сервисы уходят только DOI из списков литературы, и это можно отключить.</span></p>
 
 <h2 id="stored"><span lang="en">What is stored</span><span lang="ru">Что хранится</span></h2>
 <div class="req">
@@ -89,7 +92,7 @@
 </main>
 <footer class="foot">
   <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
-  <span><a href="publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="faq.html">Questions</a></span><span lang="ru"><a href="voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+  <span><a href="publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="teachers.html"><span lang="en">For teachers</span><span lang="ru">Преподавателям</span></a> · <a href="guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="faq.html">Questions</a></span><span lang="ru"><a href="voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
 </footer>
 </body>
 </html>

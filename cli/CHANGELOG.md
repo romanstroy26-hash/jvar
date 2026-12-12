@@ -2,6 +2,22 @@
 
 All notable changes to jvar-verify. Dates are UTC.
 
+## 0.6.46 — 2026-12-12
+
+Checks for teachers (the site's page "For teachers", `teachers.html`): a group of student papers is checked in the browser, each paper gets a conclusion, and the group gets the passages that match between papers. Never a score: every finding comes with its quote, and the page says what is not checked (no "percentage of AI", no search of the internet or plagiarism databases).
+
+### Added
+- `aisigns`: traces a chat assistant leaves in copied text, each with its quote and paragraph — its tracking tags and citation tokens (`utm_source=chatgpt.com`, `contentReference[oaicite…]`, `【4†source】`), phrases addressed to the person asking (English and Russian: "Certainly! Here is…", «Конечно! Вот…», «Надеюсь, это поможет»), unfilled placeholders in brackets, Markdown bold and headings. Tried on 1,578 published papers of the field samples (165,427 paragraphs): significance asterisks in captions ("*p < 0.05, **p < 0.01") gave 299 false Markdown signs before the rule was narrowed, 1 after (a bold contributor name in a CRediT statement); no other kind fired.
+- `similarity`: passages of eight or more words in a row shared by two texts (normalised case and "ё"), with the share of each text inside them. Quotations in quotation marks, the reference list, tables and the title page (text before the first heading, when running text follows) are left out; a text given as common (the assignment, a course handout) is subtracted, and so is text found in most works of a group (at least 3 works and 60 % of them: the university's title page, a template given to all). A passage is shown as printed, punctuation included.
+- `teach`: the conclusion for one paper — composition (headings, words, tables and figures by caption, reference count, DOIs, years), the reference check, citations, the AI-use statement, chatbot traces plus references whose DOI is not in the DOI system or leads to another work, p-values and totals — and the comparison of a group against each other, comparison texts and common texts. On 20 published papers (113,510 words): 5 s to read, 0.3 s to compare.
+- Reference-list headings of student papers: «Список использованных источников», «Список использованной литературы», «Библиографический список», «Список источников и литературы».
+
+- The teachers' page needs no button: a file is checked as soon as it is added, one at a time, and the group is compared again when the queue is empty; adding or removing a file later updates the conclusions. A PDF with a text layer is read in the browser with pdf.js and its paragraphs rebuilt (gaps, indents, short lines, type size, page numbers, hyphenation); a scan is reported as not read.
+
+### Tests
+- `test_aisigns.py`, `test_similarity.py`, `test_teach.py` (synthetic .docx papers; a template shared by most of a group; the site's bundle of the package must match the sources).
+- Browser: `site/tests/teach/index.html`, the same papers as Word and as PDF give the same headings, references and traces (11 checks).
+
 ## 0.6.45 — 2026-12-12
 
 JVAR accepts manuscripts in English or Russian (decision of 2026-12-12). A dry run with a Russian manuscript showed two forms that were not read.
