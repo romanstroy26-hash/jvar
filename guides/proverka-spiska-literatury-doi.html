@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Пошаговая проверка списка литературы: существует ли каждый источник, ведёт ли DOI на нужную работу и что значит, если DOI не найден в Crossref.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/jvar.css?v=0.5.30">
-<script src="../assets/jvar.js?v=0.5.30" defer></script>
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
 <link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/check-references-doi.html">
 <link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/proverka-spiska-literatury-doi.html">
 <link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/check-references-doi.html">
@@ -45,13 +45,14 @@
   <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
 </header>
 <main class="doc" id="content">
-  <aside class="doc-rail"><div class="ch-big">CH02</div><ul><li><a href="#why"><span lang="en">Почему ошибаются</span><span lang="ru">Почему ошибаются</span></a></li><li><a href="#steps"><span lang="en">По шагам</span><span lang="ru">По шагам</span></a></li><li><a href="#patterns"><span lang="en">Типичные ошибки</span><span lang="ru">Типичные ошибки</span></a></li><li><a href="#absent"><span lang="en">DOI не найден</span><span lang="ru">DOI не найден</span></a></li><li><a href="#tool"><span lang="en">Бесплатная проверка</span><span lang="ru">Бесплатная проверка</span></a></li><li><a href="#more"><span lang="en">Похожие руководства</span><span lang="ru">Похожие руководства</span></a></li></ul></aside>
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>На этой странице</summary><ul><li><a href="#why"><span lang="en">Почему ошибаются</span><span lang="ru">Почему ошибаются</span></a></li><li><a href="#steps"><span lang="en">По шагам</span><span lang="ru">По шагам</span></a></li><li><a href="#patterns"><span lang="en">Типичные ошибки</span><span lang="ru">Типичные ошибки</span></a></li><li><a href="#absent"><span lang="en">DOI не найден</span><span lang="ru">DOI не найден</span></a></li><li><a href="#tool"><span lang="en">Бесплатная проверка</span><span lang="ru">Бесплатная проверка</span></a></li><li><a href="#more"><span lang="en">Похожие руководства</span><span lang="ru">Похожие руководства</span></a></li></ul></details></aside>
   <article class="doc-body">
-
+<nav class="crumbs" aria-label="Навигационная цепочка"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Руководства</a></nav>
 <h1>Как проверить список литературы и DOI</h1>
 <p class="hint"><a href="check-references-doi.html" hreflang="en" lang="en">Read in English</a></p>
 
 <p class="lede">Ссылка может выглядеть безупречно и всё равно быть неверной: настоящий DOI с чужим названием, год, сдвинутый на единицу, статья, которой никогда не было. Здесь — короткий способ найти такие ошибки раньше рецензента.</p>
+<p class="readmeta"><span>Чтение — 3 мин</span><span>Опубликовано <time datetime="2026-11-29">29 ноября 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
 
 <h2 id="why">Откуда берутся ошибки в списке литературы</h2>
 <p>Чаще всего ошибки бытовые: DOI скопирован из соседней записи, год взят из онлайн-версии, а не из номера журнала, фамилия транслитерирована двумя способами. Языковые модели добавляют ещё один вид: ссылки, правдоподобные во всех полях, но несуществующие, или настоящий DOI с выдуманным названием. Читатель переходит по DOI и попадает на постороннюю статью, а утверждение, которое она должна была подтверждать, остаётся без источника.</p>

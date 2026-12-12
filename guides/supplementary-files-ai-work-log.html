@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to attach to a computational paper: calculation files and an AI work log — JVAR</title>
+<meta name="title-en" content="What to attach to a computational paper: calculation files and an AI work log — JVAR">
+<meta name="title-ru" content="What to attach to a computational paper: calculation files and an AI work log — JVAR">
+<meta name="description" content="How to prepare the files behind a computational paper so that a reviewer can rerun them: the spreadsheet or code, the data, a short README, versions, and a log of how AI was used. With a folder layout you can copy.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/supplementary-files-ai-work-log.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/supplementary-files-ai-work-log.html">
+<meta property="og:title" content="What to attach to a computational paper: calculation files and an AI work log — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="How to prepare the files behind a computational paper so that a reviewer can rerun them: the spreadsheet or code, the data, a short README, versions, and a log of how AI was used. With a folder layout you can copy.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/supplementary-files-ai-work-log.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/dopolnitelnye-materialy-i-zhurnal-ii.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/supplementary-files-ai-work-log.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What to attach to a computational paper: calculation files and an AI work log", "description": "How to prepare the files behind a computational paper so that a reviewer can rerun them: the spreadsheet or code, the data, a short README, versions, and a log of how AI was used. With a folder layout you can copy.", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "url": "https://jvar.hornadamx.com/guides/supplementary-files-ai-work-log.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>On this page</summary><ul><li><a href="#why"><span lang="en">Why attach</span><span lang="ru">Why attach</span></a></li><li><a href="#layout"><span lang="en">A folder layout</span><span lang="ru">A folder layout</span></a></li><li><a href="#calc"><span lang="en">Calculation files</span><span lang="ru">Calculation files</span></a></li><li><a href="#log"><span lang="en">The AI work log</span><span lang="ru">The AI work log</span></a></li><li><a href="#readme"><span lang="en">The README</span><span lang="ru">The README</span></a></li><li><a href="#check"><span lang="en">Before sending</span><span lang="ru">Before sending</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Guides</a></nav>
+<h1>What to attach to a computational paper: calculation files and an AI work log</h1>
+<p class="hint"><a href="dopolnitelnye-materialy-i-zhurnal-ii.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">In a computational paper the result is the calculation. A table of fitted parameters tells a reviewer what you got; the file tells them how, and lets them change an input and see what follows. When AI helped build the calculation, the record of that work is part of the method.</p>
+<p class="readmeta"><span>2 min read</span><span>Published <time datetime="2026-12-13">13 December 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="why">Why attach the files</h2>
+<p>Without them a reviewer can only trust or doubt. With them, a reviewer can rerun the calculation, find the step where a unit changed or a range ended early, and say so precisely. Journals increasingly ask for the files behind the results; JVAR does not accept “available on request” for them.</p>
+
+<h2 id="layout">A folder layout you can copy</h2>
+<pre class="cmd"><code>S1_data/            raw data as received or measured, never edited by hand
+S2_calculation/     the workbook or code that produces every result in the paper
+S3_ai_log/          key prompts and exported conversations, dated
+README.txt          what is where, how to rerun, versions</code></pre>
+<p class="hint">Number the files as the paper cites them (Supplementary File S1, S2…). One archive, a few megabytes, is usually enough.</p>
+
+<h2 id="calc">The calculation files</h2>
+<ul>
+<li><strong>Formulas, not values.</strong> A workbook that holds only numbers cannot be checked. Keep the formulas; see <a href="check-spreadsheet-calculations.html">checking spreadsheet calculations</a>.</li>
+<li><strong>Units in every header.</strong> “T, K”, “k, d⁻¹”.</li>
+<li><strong>Every number in the paper traceable</strong> to one cell or one printed output.</li>
+<li><strong>Code that runs from start to end</strong> with one command, on the attached data, and prints the numbers in the paper.</li>
+<li><strong>Versions fixed:</strong> Python and library versions in a <code>requirements.txt</code>, or the Excel version.</li>
+</ul>
+
+<h2 id="log">The AI work log</h2>
+<p>It does not need to be every message. It should let a reader see what AI did in the parts that affect results:</p>
+<div class="req">
+<div>Model and version, dates</div><div>“Claude Opus 5.5, 3–14 October 2026”.</div>
+<div>Key prompts</div><div>The requests that produced code, equations, parameter choices or literature summaries.</div>
+<div>What came back and what you changed</div><div>Especially where you corrected the model.</div>
+<div>How you checked it</div><div>The independent recalculation, the source you read, the test on known data.</div>
+</div>
+<p>Most chat services can export a conversation; a PDF or text export is fine. Remove personal data and anything you may not share. The log supports the <a href="ai-use-statement.html">AI-use statement</a> in the paper; it does not replace it.</p>
+
+<h2 id="readme">The README</h2>
+<pre class="cmd cite"><code>Supplementary files for: [title]
+S1_data: [what, units, source, date]
+S2_calculation: [file] produces Tables 2–3 and Figure 4.
+  Run: [command], or open in Excel 365 and recalculate (Ctrl+Alt+F9).
+  Versions: [Python 3.12, numpy 2.1, scipy 1.14]
+S3_ai_log: conversations with [model, version], [dates].
+Contact: [corresponding author, e-mail]</code></pre>
+
+<h2 id="check">Before sending</h2>
+<ol>
+<li>Unpack the archive in an empty folder and rerun everything from the README alone.</li>
+<li>Compare the numbers with the manuscript.</li>
+<li>Recalculate the workbook; the open program <a href="../submit.html#pipeline">jvar-verify</a> does it with <code>--calc file.xlsx</code> and reports any cell whose saved value differs from its formula.</li>
+<li>Write a <a href="data-availability-statement.html">data availability statement</a> that says where the files are.</li>
+</ol>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="data-availability-statement.html">How to write a data availability statement, with examples</a></li><li><a href="check-spreadsheet-calculations.html">How to check the spreadsheet calculations behind a paper</a></li><li><a href="ai-use-statement.html">How to write an AI-use statement for a research paper</a></li><li><a href="check-paper-before-submission.html">How to check your own paper before submission: free, with a report</a></li><li><a href="preprint-zenodo-doi.html">How to get a DOI on Zenodo for a preprint, data or calculation files</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

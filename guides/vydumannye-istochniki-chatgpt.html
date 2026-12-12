@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Языковые модели придумывают правдоподобные ссылки. Как проверить каждую за пять минут: DOI, запись за ним, поиск по названию — и почему «не найдено» ещё не доказывает подделку.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/jvar.css?v=0.5.30">
-<script src="../assets/jvar.js?v=0.5.30" defer></script>
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
 <link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/chatgpt-fake-references.html">
 <link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/vydumannye-istochniki-chatgpt.html">
 <link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/chatgpt-fake-references.html">
@@ -45,13 +45,14 @@
   <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
 </header>
 <main class="doc" id="content">
-  <aside class="doc-rail"><div class="ch-big">CH02</div><ul><li><a href="#how-often"><span lang="en">Как часто</span><span lang="ru">Как часто</span></a></li><li><a href="#signs"><span lang="en">Признаки</span><span lang="ru">Признаки</span></a></li><li><a href="#check"><span lang="en">Проверка за 5 шагов</span><span lang="ru">Проверка за 5 шагов</span></a></li><li><a href="#not-proof"><span lang="en">Не найдено ≠ подделка</span><span lang="ru">Не найдено ≠ подделка</span></a></li><li><a href="#prevent"><span lang="en">Как избежать</span><span lang="ru">Как избежать</span></a></li><li><a href="#tool"><span lang="en">Бесплатная проверка</span><span lang="ru">Бесплатная проверка</span></a></li><li><a href="#more"><span lang="en">Похожие руководства</span><span lang="ru">Похожие руководства</span></a></li></ul></aside>
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>На этой странице</summary><ul><li><a href="#how-often"><span lang="en">Как часто</span><span lang="ru">Как часто</span></a></li><li><a href="#signs"><span lang="en">Признаки</span><span lang="ru">Признаки</span></a></li><li><a href="#check"><span lang="en">Проверка за 5 шагов</span><span lang="ru">Проверка за 5 шагов</span></a></li><li><a href="#not-proof"><span lang="en">Не найдено ≠ подделка</span><span lang="ru">Не найдено ≠ подделка</span></a></li><li><a href="#prevent"><span lang="en">Как избежать</span><span lang="ru">Как избежать</span></a></li><li><a href="#tool"><span lang="en">Бесплатная проверка</span><span lang="ru">Бесплатная проверка</span></a></li><li><a href="#more"><span lang="en">Похожие руководства</span><span lang="ru">Похожие руководства</span></a></li></ul></details></aside>
   <article class="doc-body">
-
+<nav class="crumbs" aria-label="Навигационная цепочка"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Руководства</a></nav>
 <h1>Как проверить, не выдумал ли ChatGPT источник</h1>
 <p class="hint"><a href="chatgpt-fake-references.html" hreflang="en" lang="en">Read in English</a></p>
 
 <p class="lede">Чат-бот может выдать ссылку с авторами, журналом, годом и DOI, и каждая её часть будет выглядеть правдоподобно, а статьи при этом не существует. Как отличить настоящий источник от выдуманного — и как не обвинить настоящий по ошибке.</p>
+<p class="readmeta"><span>Чтение — 3 мин</span><span>Опубликовано <time datetime="2026-12-06">6 декабря 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
 
 <h2 id="how-often">Как часто это случается</h2>
 <p>В исследовании, где ChatGPT просили написать короткие обзоры литературы по 42 темам, выдуманными оказались 55% ссылок GPT-3.5 и 18% ссылок GPT-4; среди настоящих в 43% и 24% были существенные ошибки — неверный год, том или автор <a href="https://doi.org/10.1038/s41598-023-41032-5">(Walters, Wilder, Scientific Reports, 2023)</a>. Новые модели и модели с поиском в интернете ошибаются реже, но ни одна не гарантирует, что ссылка настоящая. Каждую ссылку, написанную моделью, нужно проверять.</p>

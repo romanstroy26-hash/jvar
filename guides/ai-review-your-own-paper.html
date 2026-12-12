@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asking AI to review your own paper before submission: what it catches and what it misses — JVAR</title>
+<meta name="title-en" content="Asking AI to review your own paper before submission: what it catches and what it misses — JVAR">
+<meta name="title-ru" content="Asking AI to review your own paper before submission: what it catches and what it misses — JVAR">
+<meta name="description" content="How to use ChatGPT or Claude as a first reader of your own manuscript: a checklist to give it, what such a review is good at, what it misses or invents, and how to combine it with checks that do not depend on a model.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/ai-review-your-own-paper.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/ai-review-your-own-paper.html">
+<meta property="og:title" content="Asking AI to review your own paper before submission: what it catches and what it misses — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="How to use ChatGPT or Claude as a first reader of your own manuscript: a checklist to give it, what such a review is good at, what it misses or invents, and how to combine it with checks that do not depend on a model.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/ai-review-your-own-paper.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/ii-retsenziya-svoey-stati.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/ai-review-your-own-paper.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Asking AI to review your own paper before submission: what it catches and what it misses", "description": "How to use ChatGPT or Claude as a first reader of your own manuscript: a checklist to give it, what such a review is good at, what it misses or invents, and how to combine it with checks that do not depend on a model.", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "url": "https://jvar.hornadamx.com/guides/ai-review-your-own-paper.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>On this page</summary><ul><li><a href="#why"><span lang="en">Why it helps</span><span lang="ru">Why it helps</span></a></li><li><a href="#how"><span lang="en">How to ask</span><span lang="ru">How to ask</span></a></li><li><a href="#checklist"><span lang="en">A checklist</span><span lang="ru">A checklist</span></a></li><li><a href="#misses"><span lang="en">What it misses</span><span lang="ru">What it misses</span></a></li><li><a href="#combine"><span lang="en">Combine with checks</span><span lang="ru">Combine with checks</span></a></li><li><a href="#tool"><span lang="en">JVAR's checklist</span><span lang="ru">JVAR's checklist</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Guides</a></nav>
+<h1>Asking AI to review your own paper before submission: what it catches and what it misses</h1>
+<p class="hint"><a href="ii-retsenziya-svoey-stati.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">A language model reads a manuscript in a minute and rarely gets tired of pointing out what is unclear. That makes it a useful first reader of your own paper. It is not a reviewer: it can miss the real problem, invent one, and praise errors in a confident voice.</p>
+<p class="readmeta"><span>3 min read</span><span>Published <time datetime="2026-12-13">13 December 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="why">Where a model helps</h2>
+<ul>
+<li>Unclear aims, missing definitions, sentences that say the same thing twice.</li>
+<li>Conclusions that go further than the results.</li>
+<li>Methods described too briefly to repeat: a missing parameter, an unstated assumption.</li>
+<li>Questions a reviewer is likely to ask, which you can answer in the text before they are asked.</li>
+</ul>
+
+<h2 id="how">How to ask</h2>
+<ol>
+<li><strong>It is your own text, so the choice is yours,</strong> but read the service's terms on storing and training. Co-authors should agree; unpublished data of others should not be uploaded.</li>
+<li><strong>Give it a checklist</strong> rather than “review this”. A model asked for a review in general writes a general review.</li>
+<li><strong>Ask for places, not impressions:</strong> “quote the sentence and say what is missing”.</li>
+<li><strong>Ask it to separate</strong> major issues, minor issues and questions.</li>
+<li><strong>Do not ask it to check references or numbers by itself.</strong> It may say a reference is fine without being able to open it.</li>
+</ol>
+
+<h2 id="checklist">A checklist that works</h2>
+<pre class="cmd cite"><code>For each item answer: meets / partly / does not meet / not applicable,
+quote the place in the text, and say what is missing.
+1. The research question and what is new are stated.
+2. Methods, equations, assumptions and parameter values allow every result to be reproduced.
+3. Every conclusion follows from the results shown.
+4. Predictions and hypotheses are not presented as measured facts; uncertainty is given.
+5. Limitations and the experiments needed to confirm predictions are stated.
+6. Units, significant figures and numbers agree between text and tables.
+7. The AI-use statement names the models, what they did and what a person checked.
+Then list major issues, minor issues and questions for the authors.</code></pre>
+
+<h2 id="misses">What it misses, and what it invents</h2>
+<div class="req">
+<div>References</div><div>It cannot tell reliably whether a DOI leads to the cited paper or whether the paper says what you claim, and may assert either way.</div>
+<div>Arithmetic and statistics</div><div>It may accept a p-value that does not follow from its F, or “correct” one that was right.</div>
+<div>Domain errors</div><div>A wrong model for the system, an implausible parameter value: a specialist sees these; a general model often does not.</div>
+<div>Invented issues</div><div>It can criticise something the paper does not say, or ask for an analysis that is already there.</div>
+<div>Flattery</div><div>Asked about a text its user wrote, a model tends to be kind. Ask for problems explicitly.</div>
+</div>
+
+<h2 id="combine">Combine it with checks that do not depend on a model</h2>
+<p>Use the model for clarity and logic, and deterministic checks for facts: DOIs against registries, p-values recalculated from test statistics, totals re-added, the workbook recalculated. See <a href="check-paper-before-submission.html">checking your own paper before submission</a>. Then ask a colleague: a human reader in your field remains the best review before the real one.</p>
+
+<h2 id="tool">JVAR's published checklist</h2>
+<p>The checklist above is adapted from the one JVAR uses for its AI first-pass review, which is <a href="../verification.html#ai-review">published in full</a>. The open program jvar-verify can print the exact instructions, answer schema and input for your manuscript, together with the findings of its automated checks, for you to use with a model of your choice: <code>jvar-verify manuscript.docx --print-review-prompt</code>. The review is advisory in JVAR too; an editor decides.</p>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="check-paper-before-submission.html">How to check your own paper before submission: free, with a report</a></li><li><a href="response-to-reviewers.html">How to respond to reviewers: structure, tone, and where AI can and cannot help</a></li><li><a href="verify-chatgpt-calculations.html">Can you trust ChatGPT&#x27;s calculations? How to check numbers and code from AI</a></li><li><a href="chatgpt-fake-references.html">How to tell whether ChatGPT made up a reference</a></li><li><a href="peer-reviewers-using-ai.html">Can peer reviewers use ChatGPT? Confidentiality and the rules</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

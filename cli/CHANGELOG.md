@@ -2,6 +2,11 @@
 
 All notable changes to jvar-verify. Dates are UTC.
 
+## Unreleased
+
+### Changed
+- The stylesheet shared with the site (`assets/jvar.css`) follows the site's new journal look (2026-12-12): running text and large headings in a serif, the interface in Inter, DOIs and fingerprints in a monospace. A self-contained HTML report carries no font files, so it shows these roles in system fonts (Georgia, Segoe UI, Consolas). No change to any check, status or result.
+
 ## 0.6.43 — 2026-12-09
 
 A tenth field sample, papers from ACS, RSC, Springer food journals, US clinical nutrition and MDPI (ACS Omega, ACS Food Science & Technology, Journal of Agricultural and Food Chemistry, RSC Advances, Food Analytical Methods, Advances in Nutrition, Foods, Nutrients and others), was checked with version 0.6.42 and read by hand. Most MDPI, Springer and Advances in Nutrition papers deposit only structured references, with no printed text to check; 54 papers carry printed references with a DOI (3,364), most of them ACS. Before: 3,289 matches, 15 discrepancies, 58 manual checks, 2 incomplete. 12 discrepancies are errors of the reference (a DOI of another work, made-up or garbled author lists); 3 were not.

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find scientific literature with AI without getting invented references — JVAR</title>
+<meta name="title-en" content="How to find scientific literature with AI without getting invented references — JVAR">
+<meta name="title-ru" content="How to find scientific literature with AI without getting invented references — JVAR">
+<meta name="description" content="How to use AI in a literature search so that every reference is real: let the model suggest terms and summarise papers you have found, search in bibliographic databases, and check every DOI. With free databases and a workflow.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/find-literature-with-ai.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/find-literature-with-ai.html">
+<meta property="og:title" content="How to find scientific literature with AI without getting invented references — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="How to use AI in a literature search so that every reference is real: let the model suggest terms and summarise papers you have found, search in bibliographic databases, and check every DOI. With free databases and a workflow.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/find-literature-with-ai.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/poisk-literatury-s-ii.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/find-literature-with-ai.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to find scientific literature with AI without getting invented references", "description": "How to use AI in a literature search so that every reference is real: let the model suggest terms and summarise papers you have found, search in bibliographic databases, and check every DOI. With free databases and a workflow.", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "url": "https://jvar.hornadamx.com/guides/find-literature-with-ai.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>On this page</summary><ul><li><a href="#problem"><span lang="en">The problem</span><span lang="ru">The problem</span></a></li><li><a href="#roles"><span lang="en">Who does what</span><span lang="ru">Who does what</span></a></li><li><a href="#databases"><span lang="en">Free databases</span><span lang="ru">Free databases</span></a></li><li><a href="#workflow"><span lang="en">A workflow</span><span lang="ru">A workflow</span></a></li><li><a href="#check"><span lang="en">Checking the list</span><span lang="ru">Checking the list</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Guides</a></nav>
+<h1>How to find scientific literature with AI without getting invented references</h1>
+<p class="hint"><a href="poisk-literatury-s-ii.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">Asking a chatbot “give me ten references on X” is the fastest way to get a reference list that looks right and is partly invented. The fix is not to stop using AI but to give it the jobs it does well and leave finding papers to databases.</p>
+<p class="readmeta"><span>2 min read</span><span>Published <time datetime="2026-12-13">13 December 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="problem">Why chatbots invent references</h2>
+<p>A language model writes text that is likely, not text it has looked up. A likely reference has plausible authors, a fitting journal, a sensible year and a DOI-shaped string. Tools that search the web or a database before answering do much better, but they can still mix up records or cite a paper for something it does not say. See <a href="chatgpt-fake-references.html">how to tell whether ChatGPT made up a reference</a>.</p>
+
+<h2 id="roles">Who does what</h2>
+<div class="req">
+<div>AI is good at</div><div>Suggesting search terms and synonyms; explaining an unfamiliar method; summarising a paper you give it; comparing papers you have found; drafting a search string for a database.</div>
+<div>Databases are for</div><div>Finding papers. Every record exists, has its real metadata and usually a DOI.</div>
+<div>You are for</div><div>Reading the papers and deciding what each one supports.</div>
+</div>
+
+<h2 id="databases">Free databases</h2>
+<div class="req">
+<div><a href="https://search.crossref.org/">Crossref Search</a></div><div>Metadata of works with Crossref DOIs: articles, books, standards, data sets. Free, no registration.</div>
+<div><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a></div><div>Biomedical and life-sciences literature, from the US National Library of Medicine; strong for nutrition.</div>
+<div><a href="https://openalex.org/">OpenAlex</a></div><div>An open catalogue of scholarly works, with open data.</div>
+<div><a href="https://www.semanticscholar.org/">Semantic Scholar</a></div><div>A no-cost search tool for scientific papers from the nonprofit Ai2.</div>
+<div><a href="https://scholar.google.com/">Google Scholar</a></div><div>Broad coverage, including theses and books; check each record on the publisher's page.</div>
+<div><a href="https://cyberleninka.ru/">CyberLeninka</a> and eLIBRARY</div><div>For literature in Russian; CyberLeninka gives open full texts.</div>
+</div>
+
+<h2 id="workflow">A workflow that keeps every reference real</h2>
+<ol>
+<li>Ask AI for search terms, synonyms and the key concepts of the topic.</li>
+<li>Search the databases with those terms; export the records you choose into a reference manager.</li>
+<li>Read abstracts and full texts; give AI the paper itself if you want a summary or a comparison.</li>
+<li>Cite only from the reference manager, with the paper open.</li>
+<li>If AI mentions a paper you have not found, look for it in a database by title before using it. If it is not there, do not cite it.</li>
+</ol>
+
+<h2 id="check">Checking the list</h2>
+<p>Before submitting, run the whole list through the <a href="../index.html#check">bibliography check</a>: it looks up each DOI in Crossref, the DOI system and DataCite and compares title, first author and year, in the browser, free, and warns when Crossref links a retraction notice to a cited work. For what that covers and what it does not, see <a href="check-retracted-paper.html">how to check whether a paper was retracted</a>.</p>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="chatgpt-fake-references.html">How to tell whether ChatGPT made up a reference</a></li><li><a href="check-references-doi.html">How to check a reference list and its DOIs</a></li><li><a href="systematic-review-with-ai.html">A systematic review with AI tools: what AI may do and what must be checked</a></li><li><a href="how-to-cite-chatgpt.html">How to cite ChatGPT in a paper or thesis, and when not to</a></li><li><a href="check-retracted-paper.html">How to check whether a paper was retracted before you cite it</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

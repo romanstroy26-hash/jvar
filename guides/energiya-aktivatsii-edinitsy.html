@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Как рассчитать энергию активации по константам скорости при двух и более температурах: разобранный пример и три ошибки в единицах, которые меняют ответ на порядки.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/jvar.css?v=0.5.30">
-<script src="../assets/jvar.js?v=0.5.30" defer></script>
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
 <link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/activation-energy-units.html">
 <link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/energiya-aktivatsii-edinitsy.html">
 <link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/activation-energy-units.html">
@@ -45,13 +45,14 @@
   <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
 </header>
 <main class="doc" id="content">
-  <aside class="doc-rail"><div class="ch-big">CH02</div><ul><li><a href="#equation"><span lang="en">Уравнение</span><span lang="ru">Уравнение</span></a></li><li><a href="#example"><span lang="en">Пример</span><span lang="ru">Пример</span></a></li><li><a href="#errors"><span lang="en">Три ошибки</span><span lang="ru">Три ошибки</span></a></li><li><a href="#check"><span lang="en">Проверки</span><span lang="ru">Проверки</span></a></li><li><a href="#report"><span lang="en">Как указать</span><span lang="ru">Как указать</span></a></li><li><a href="#more"><span lang="en">Похожие руководства</span><span lang="ru">Похожие руководства</span></a></li></ul></aside>
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>На этой странице</summary><ul><li><a href="#equation"><span lang="en">Уравнение</span><span lang="ru">Уравнение</span></a></li><li><a href="#example"><span lang="en">Пример</span><span lang="ru">Пример</span></a></li><li><a href="#errors"><span lang="en">Три ошибки</span><span lang="ru">Три ошибки</span></a></li><li><a href="#check"><span lang="en">Проверки</span><span lang="ru">Проверки</span></a></li><li><a href="#report"><span lang="en">Как указать</span><span lang="ru">Как указать</span></a></li><li><a href="#more"><span lang="en">Похожие руководства</span><span lang="ru">Похожие руководства</span></a></li></ul></details></aside>
   <article class="doc-body">
-
+<nav class="crumbs" aria-label="Навигационная цепочка"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Руководства</a></nav>
 <h1>Энергия активации по уравнению Аррениуса: единицы и типичные ошибки</h1>
 <p class="hint"><a href="activation-energy-units.html" hreflang="en" lang="en">Read in English</a></p>
 
 <p class="lede">Энергия активации — одно из самых часто публикуемых чисел в пищевой кинетике: от потерь витаминов до потемнения и инактивации микроорганизмов. И одно из самых лёгких для ошибки в 2,3, 1000 и более раз — только из-за единиц.</p>
+<p class="readmeta"><span>Чтение — 3 мин</span><span>Опубликовано <time datetime="2026-11-29">29 ноября 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
 
 <h2 id="equation">Уравнение</h2>
 <p>Уравнение Аррениуса связывает константу скорости <var>k</var> с абсолютной температурой <var>T</var>:</p>

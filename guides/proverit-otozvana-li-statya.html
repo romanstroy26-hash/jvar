@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru" data-lang="ru" data-content-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как проверить, не отозвана ли статья, прежде чем на неё сослаться — JVAR</title>
+<meta name="title-en" content="Как проверить, не отозвана ли статья, прежде чем на неё сослаться — JVAR">
+<meta name="title-ru" content="Как проверить, не отозвана ли статья, прежде чем на неё сослаться — JVAR">
+<meta name="description" content="Отозванные статьи продолжают цитировать, а инструменты ИИ не знают надёжно, какие статьи отозваны. Где бесплатно проверить статус статьи, что значат отзыв, исправление и выражение обеспокоенности и что делать, если источник отозван.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/proverit-otozvana-li-statya.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/proverit-otozvana-li-statya.html">
+<meta property="og:title" content="Как проверить, не отозвана ли статья, прежде чем на неё сослаться — JVAR">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Отозванные статьи продолжают цитировать, а инструменты ИИ не знают надёжно, какие статьи отозваны. Где бесплатно проверить статус статьи, что значат отзыв, исправление и выражение обеспокоенности и что делать, если источник отозван.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/check-retracted-paper.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/proverit-otozvana-li-statya.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/check-retracted-paper.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Как проверить, не отозвана ли статья, прежде чем на неё сослаться", "description": "Отозванные статьи продолжают цитировать, а инструменты ИИ не знают надёжно, какие статьи отозваны. Где бесплатно проверить статус статьи, что значат отзыв, исправление и выражение обеспокоенности и что делать, если источник отозван.", "inLanguage": "ru", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "url": "https://jvar.hornadamx.com/guides/proverit-otozvana-li-statya.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>На этой странице</summary><ul><li><a href="#why"><span lang="en">Зачем проверять</span><span lang="ru">Зачем проверять</span></a></li><li><a href="#terms"><span lang="en">Термины</span><span lang="ru">Термины</span></a></li><li><a href="#where"><span lang="en">Где проверить</span><span lang="ru">Где проверить</span></a></li><li><a href="#list"><span lang="en">Весь список</span><span lang="ru">Весь список</span></a></li><li><a href="#found"><span lang="en">Если отозвана</span><span lang="ru">Если отозвана</span></a></li><li><a href="#more"><span lang="en">Похожие руководства</span><span lang="ru">Похожие руководства</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Навигационная цепочка"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Руководства</a></nav>
+<h1>Как проверить, не отозвана ли статья, прежде чем на неё сослаться</h1>
+<p class="hint"><a href="check-retracted-paper.html" hreflang="en" lang="en">Read in English</a></p>
+
+<p class="lede">Отозванная статья остаётся в сети, обычно с пометкой, и её продолжают цитировать те, кто скопировал ссылку из другого места. Языковые модели не лучше: модель, узнавшая о статье до её отзыва, сошлётся на неё как на надёжную. Проверка статуса ключевых источников занимает минуту.</p>
+<p class="readmeta"><span>Чтение — 2 мин</span><span>Опубликовано <time datetime="2026-12-13">13 декабря 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="why">Зачем проверять</h2>
+<p>Ссылка на отозванную статью как на подтверждение подрывает само утверждение и привлекает внимание рецензента ко всему остальному. Её легко пропустить: ссылка, скопированная из старого обзора или предложенная ИИ, ничего не говорит о том, что случилось со статьёй потом.</p>
+
+<h2 id="terms">Отзыв, исправление, выражение обеспокоенности</h2>
+<div class="req">
+<div>Отзыв (retraction)</div><div>Результаты недостоверны (серьёзная ошибка, нарушение, дублирование). На статью нельзя ссылаться как на доказательство — только как на пример отозванной работы.</div>
+<div>Исправление (erratum, corrigendum)</div><div>Ошибка исправлена, выводы в силе. Ссылайтесь на статью и, если это важно, на исправление.</div>
+<div>Выражение обеспокоенности (expression of concern)</div><div>У журнала есть сомнения, идёт разбирательство. Ссылайтесь осторожно и скажите об этом.</div>
+</div>
+
+<h2 id="where">Где проверить бесплатно</h2>
+<ul>
+<li><strong>Страница издательства.</strong> Откройте DOI. Отозванная статья обычно помечена на своей странице; у многих издательств есть кнопка Crossmark, которая показывает, исправлялась ли публикация, отзывалась или обновлялась иначе <a href="https://www.crossref.org/services/crossmark/">(Crossref)</a>.</li>
+<li><strong>База Retraction Watch.</strong> В 2023 году её приобрёл Crossref и сделал открытой <a href="https://doi.org/10.13003/c23rw1d9">(объявление Crossref)</a>; она обновляется каждый рабочий день, её можно скачать файлом из <a href="https://gitlab.com/crossref/retraction-watch-data">открытого репозитория</a> Crossref.</li>
+<li><strong>Метаданные Crossref.</strong> Уведомления об отзыве связаны с отозванными работами, с указанием источника — издатель или Retraction Watch <a href="https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/">(документация)</a>.</li>
+<li><strong>PubMed.</strong> Для статей по биомедицине и питанию отозванные работы помечены в записях.</li>
+</ul>
+
+<h2 id="list">Как проверить весь список</h2>
+<p>В длинном списке начните с источников, на которых держатся главные утверждения, и с тех, что взяты из старых обзоров или из подсказок ИИ. Сначала убедитесь, что каждая ссылка существует и DOI ведёт на процитированную статью: <a href="../index.html#check">проверка библиографии</a> делает это для всего списка в браузере. Она также предупреждает, если в записи Crossref к процитированной работе привязано уведомление об отзыве, частичном отзыве, изъятии или выражении обеспокоенности — от издателя или из базы Retraction Watch, — и отправляет такую ссылку на ручную проверку. Исправления не отмечаются, а отсутствие предупреждения не доказывает, что статья не отозвана: работы без DOI Crossref не охвачены. Для ключевых источников посмотрите и страницу издательства.</p>
+
+<h2 id="found">Если источник отозван</h2>
+<ol>
+<li>Прочитайте уведомление об отзыве: что было не так и касается ли это того, на что вы ссылаетесь?</li>
+<li>Найдите другие доказательства утверждения или уберите его.</li>
+<li>Если вы обсуждаете саму отозванную статью, ссылайтесь на неё вместе с уведомлением и скажите, что она отозвана.</li>
+<li>Если вы нашли ошибку в статье, которую не исправили, см. <a href="oshibka-v-opublikovannoy-state.html">как о ней сообщить</a>.</li>
+</ol>
+
+<h2 id="more">Похожие руководства</h2>
+<ul><li><a href="proverka-spiska-literatury-doi.html">Как проверить список литературы и DOI</a></li><li><a href="poisk-literatury-s-ii.html">Как искать научную литературу с помощью ИИ и не получить выдуманных ссылок</a></li><li><a href="oshibka-v-opublikovannoy-state.html">Нашли ошибку в опубликованной статье: как корректно сообщить</a></li><li><a href="vydumannye-istochniki-chatgpt.html">Как проверить, не выдумал ли ChatGPT источник</a></li><li><a href="kak-proverit-zhurnal.html">Как проверить журнал перед подачей и не попасть в хищнический</a></li></ul>
+<p><a href="index.html">Все руководства</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

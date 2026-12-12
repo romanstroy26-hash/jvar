@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="What a complete statistical result looks like, how to get the degrees of freedom right, and the slips that make a p-value disagree with its own test statistic. With worked examples from food science.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/jvar.css?v=0.5.30">
-<script src="../assets/jvar.js?v=0.5.30" defer></script>
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
 <link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/report-statistics-p-values.html">
 <link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/statistika-p-znacheniya.html">
 <link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/report-statistics-p-values.html">
@@ -45,13 +45,14 @@
   <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
 </header>
 <main class="doc" id="content">
-  <aside class="doc-rail"><div class="ch-big">CH02</div><ul><li><a href="#complete"><span lang="en">A complete result</span><span lang="ru">A complete result</span></a></li><li><a href="#df"><span lang="en">Degrees of freedom</span><span lang="ru">Degrees of freedom</span></a></li><li><a href="#example"><span lang="en">Worked example</span><span lang="ru">Worked example</span></a></li><li><a href="#slips"><span lang="en">Common slips</span><span lang="ru">Common slips</span></a></li><li><a href="#totals"><span lang="en">Totals in tables</span><span lang="ru">Totals in tables</span></a></li><li><a href="#check"><span lang="en">What is checked</span><span lang="ru">What is checked</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></aside>
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>On this page</summary><ul><li><a href="#complete"><span lang="en">A complete result</span><span lang="ru">A complete result</span></a></li><li><a href="#df"><span lang="en">Degrees of freedom</span><span lang="ru">Degrees of freedom</span></a></li><li><a href="#example"><span lang="en">Worked example</span><span lang="ru">Worked example</span></a></li><li><a href="#slips"><span lang="en">Common slips</span><span lang="ru">Common slips</span></a></li><li><a href="#totals"><span lang="en">Totals in tables</span><span lang="ru">Totals in tables</span></a></li><li><a href="#check"><span lang="en">What is checked</span><span lang="ru">What is checked</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></details></aside>
   <article class="doc-body">
-
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Guides</a></nav>
 <h1>Reporting statistics so they can be checked: test statistics, p-values and totals</h1>
 <p class="hint"><a href="statistika-p-znacheniya.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
 
 <p class="lede">“Differences were significant (p &lt; 0.05)” tells a reader what you concluded, not what you found. A result that gives the test, its degrees of freedom, the statistic and p can be recalculated by anyone in seconds. One that gives only p cannot be checked at all.</p>
+<p class="readmeta"><span>4 min read</span><span>Published <time datetime="2026-11-30">30 November 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
 
 <h2 id="complete">What a complete result looks like</h2>
 <p>A complete result names four things: the test, its degrees of freedom, the value of the statistic and p.</p>

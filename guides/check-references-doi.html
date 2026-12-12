@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="A step-by-step way to check that every reference in a paper exists, that its DOI leads to the right work, and what an absent DOI does and does not mean.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/jvar.css?v=0.5.30">
-<script src="../assets/jvar.js?v=0.5.30" defer></script>
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
 <link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/check-references-doi.html">
 <link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/proverka-spiska-literatury-doi.html">
 <link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/check-references-doi.html">
@@ -45,13 +45,14 @@
   <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
 </header>
 <main class="doc" id="content">
-  <aside class="doc-rail"><div class="ch-big">CH02</div><ul><li><a href="#why"><span lang="en">Why it matters</span><span lang="ru">Why it matters</span></a></li><li><a href="#steps"><span lang="en">Step by step</span><span lang="ru">Step by step</span></a></li><li><a href="#patterns"><span lang="en">Typical errors</span><span lang="ru">Typical errors</span></a></li><li><a href="#absent"><span lang="en">No DOI found</span><span lang="ru">No DOI found</span></a></li><li><a href="#tool"><span lang="en">Free check</span><span lang="ru">Free check</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></aside>
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>On this page</summary><ul><li><a href="#why"><span lang="en">Why it matters</span><span lang="ru">Why it matters</span></a></li><li><a href="#steps"><span lang="en">Step by step</span><span lang="ru">Step by step</span></a></li><li><a href="#patterns"><span lang="en">Typical errors</span><span lang="ru">Typical errors</span></a></li><li><a href="#absent"><span lang="en">No DOI found</span><span lang="ru">No DOI found</span></a></li><li><a href="#tool"><span lang="en">Free check</span><span lang="ru">Free check</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></details></aside>
   <article class="doc-body">
-
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Guides</a></nav>
 <h1>How to check a reference list and its DOIs</h1>
 <p class="hint"><a href="proverka-spiska-literatury-doi.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
 
 <p class="lede">A reference can look perfect and still be wrong: a real DOI attached to someone else's title, a year off by one, a paper that was never published. This is a short method for finding such errors before a reviewer does.</p>
+<p class="readmeta"><span>3 min read</span><span>Published <time datetime="2026-11-29">29 November 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
 
 <h2 id="why">Why references go wrong</h2>
 <p>Most errors are mundane: a DOI copied from the neighbouring entry, a year taken from the online version instead of the issue, an author name transliterated two ways. Language models add one more kind: references that look plausible in every field but do not exist, or a real DOI combined with an invented title. A reader who follows the DOI lands on an unrelated paper, and the claim it was meant to support is left without a source.</p>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to get a DOI on Zenodo for a preprint, data or calculation files — JVAR</title>
+<meta name="title-en" content="How to get a DOI on Zenodo for a preprint, data or calculation files — JVAR">
+<meta name="title-ru" content="How to get a DOI on Zenodo for a preprint, data or calculation files — JVAR">
+<meta name="description" content="How to deposit a preprint, a data set or the calculation files of a paper on Zenodo and get a DOI: what to prepare, the metadata that matters, versions and the concept DOI, and what a Zenodo DOI does and does not mean.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/preprint-zenodo-doi.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/preprint-zenodo-doi.html">
+<meta property="og:title" content="How to get a DOI on Zenodo for a preprint, data or calculation files — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="How to deposit a preprint, a data set or the calculation files of a paper on Zenodo and get a DOI: what to prepare, the metadata that matters, versions and the concept DOI, and what a Zenodo DOI does and does not mean.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/preprint-zenodo-doi.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/doi-na-zenodo.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/preprint-zenodo-doi.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to get a DOI on Zenodo for a preprint, data or calculation files", "description": "How to deposit a preprint, a data set or the calculation files of a paper on Zenodo and get a DOI: what to prepare, the metadata that matters, versions and the concept DOI, and what a Zenodo DOI does and does not mean.", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "url": "https://jvar.hornadamx.com/guides/preprint-zenodo-doi.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>On this page</summary><ul><li><a href="#what"><span lang="en">What Zenodo is</span><span lang="ru">What Zenodo is</span></a></li><li><a href="#prepare"><span lang="en">What to prepare</span><span lang="ru">What to prepare</span></a></li><li><a href="#steps"><span lang="en">Step by step</span><span lang="ru">Step by step</span></a></li><li><a href="#versions"><span lang="en">Versions</span><span lang="ru">Versions</span></a></li><li><a href="#means"><span lang="en">What a DOI means</span><span lang="ru">What a DOI means</span></a></li><li><a href="#journal"><span lang="en">Then a journal</span><span lang="ru">Then a journal</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Guides</a></nav>
+<h1>How to get a DOI on Zenodo for a preprint, data or calculation files</h1>
+<p class="hint"><a href="doi-na-zenodo.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">A DOI makes a file citable and findable for the long term. Zenodo, a general-purpose repository operated with CERN, issues one for every published record. For the data and calculation files behind a paper it is often the simplest way to meet a journal's data policy.</p>
+<p class="readmeta"><span>2 min read</span><span>Published <time datetime="2026-12-13">13 December 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="what">What Zenodo is</h2>
+<p>Zenodo was launched in 2013 by OpenAIRE and CERN and runs in the CERN data centre. A DOI is issued to every published record, registered with DataCite; a record can hold up to 50 GB by default <a href="https://about.zenodo.org/policies/">(Zenodo policies)</a>. It accepts preprints, data sets, software, presentations and more, from anyone with an account.</p>
+
+<h2 id="prepare">What to prepare</h2>
+<ul>
+<li>The files in their final form: a PDF of the preprint, or the data and calculation files with a README; see <a href="supplementary-files-ai-work-log.html">what to attach to a computational paper</a>.</li>
+<li>A title and a description that says what the files are and how they relate to a paper.</li>
+<li>Authors with ORCID iDs and affiliations.</li>
+<li>A licence: CC BY 4.0 is common for text and data; an open-source licence such as MIT for code.</li>
+<li>Related identifiers: the DOI of the paper, if it exists.</li>
+</ul>
+
+<h2 id="steps">Step by step</h2>
+<ol>
+<li>Sign in to <a href="https://zenodo.org/">zenodo.org</a> (an ORCID or GitHub account works) and start a new upload.</li>
+<li>Upload the files and choose the resource type: publication (preprint), dataset, software.</li>
+<li>Fill in the metadata above. If the work already has a DOI, enter it, and Zenodo will not mint a new one.</li>
+<li>Check everything. <strong>After publishing, the files cannot be changed</strong>; the metadata can still be edited <a href="https://help.zenodo.org/docs/deposit/about-records/">(Zenodo help)</a>.</li>
+<li>Publish. The DOI appears on the record page and works at once.</li>
+</ol>
+
+<h2 id="versions">Versions and the concept DOI</h2>
+<p>When a record is first published, Zenodo registers two DOIs: one for this version and a concept DOI for all versions, which always leads to the latest one <a href="https://zenodo.org/help/versioning">(Zenodo versioning)</a>. A corrected file is uploaded as a new version, with its own DOI. Cite the version DOI when the exact files matter, as they do for the calculation behind a result.</p>
+
+<h2 id="means">What a Zenodo DOI does and does not mean</h2>
+<div class="callout">
+<p>A DOI means the files are deposited, fixed and citable. It does not mean they were reviewed. A preprint on Zenodo is not a peer-reviewed publication, and should be described as a preprint in a CV or a reference list.</p>
+</div>
+
+<h2 id="journal">Then a journal</h2>
+<p>Most journals accept papers that were posted as preprints, but check the journal's policy before posting. JVAR allows preprints before and during review and asks to be told where they are; it archives its own articles, verification reports and reviews on Zenodo, each with a DOI (<a href="../publishing.html">publishing policy</a>). In the paper, point to the files in the <a href="data-availability-statement.html">data availability statement</a>.</p>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="data-availability-statement.html">How to write a data availability statement, with examples</a></li><li><a href="supplementary-files-ai-work-log.html">What to attach to a computational paper: calculation files and an AI work log</a></li><li><a href="publish-replication-negative-result.html">Where to publish a replication or a negative result</a></li><li><a href="publish-ai-research-jvar.html">How to publish computational research done with AI in JVAR</a></li><li><a href="how-to-check-a-journal.html">How to check a journal before submitting and avoid predatory ones</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

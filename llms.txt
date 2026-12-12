@@ -39,6 +39,16 @@ JVAR does not ask whether authors used AI; it asks them to disclose exactly how 
 - [Found an error in a published paper: how to report it properly](https://jvar.hornadamx.com/guides/report-error-published-paper.html)
 - [Where to publish a replication or a negative result](https://jvar.hornadamx.com/guides/publish-replication-negative-result.html)
 - [Can peer reviewers use ChatGPT? Confidentiality and the rules](https://jvar.hornadamx.com/guides/peer-reviewers-using-ai.html)
+- [Asking AI to review your own paper before submission: what it catches and what it misses](https://jvar.hornadamx.com/guides/ai-review-your-own-paper.html)
+- [What to attach to a computational paper: calculation files and an AI work log](https://jvar.hornadamx.com/guides/supplementary-files-ai-work-log.html)
+- [How to write a cover letter for a paper prepared with AI](https://jvar.hornadamx.com/guides/cover-letter-ai-assisted-paper.html)
+- [How to respond to reviewers: structure, tone, and where AI can and cannot help](https://jvar.hornadamx.com/guides/response-to-reviewers.html)
+- [A systematic review with AI tools: what AI may do and what must be checked](https://jvar.hornadamx.com/guides/systematic-review-with-ai.html)
+- [How to write a data availability statement, with examples](https://jvar.hornadamx.com/guides/data-availability-statement.html)
+- [How to cite ChatGPT in a paper or thesis, and when not to](https://jvar.hornadamx.com/guides/how-to-cite-chatgpt.html)
+- [How to find scientific literature with AI without getting invented references](https://jvar.hornadamx.com/guides/find-literature-with-ai.html)
+- [How to get a DOI on Zenodo for a preprint, data or calculation files](https://jvar.hornadamx.com/guides/preprint-zenodo-doi.html)
+- [How to check whether a paper was retracted before you cite it](https://jvar.hornadamx.com/guides/check-retracted-paper.html)
 
 ## Optional
 - [Topics for authors](https://jvar.hornadamx.com/topics.html): 120 research topics in scope

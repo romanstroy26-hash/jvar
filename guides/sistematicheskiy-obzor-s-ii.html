@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru" data-lang="ru" data-content-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Систематический обзор с помощью ИИ: что может делать ИИ и что нужно проверить — JVAR</title>
+<meta name="title-en" content="Систематический обзор с помощью ИИ: что может делать ИИ и что нужно проверить — JVAR">
+<meta name="title-ru" content="Систематический обзор с помощью ИИ: что может делать ИИ и что нужно проверить — JVAR">
+<meta name="description" content="Как использовать ИИ в систематическом обзоре или синтезе данных, не потеряв доверия к нему: поиск, отбор, извлечение данных и текст, что на каждом шаге должен проверить человек и как об этом сообщить.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/sistematicheskiy-obzor-s-ii.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/sistematicheskiy-obzor-s-ii.html">
+<meta property="og:title" content="Систематический обзор с помощью ИИ: что может делать ИИ и что нужно проверить — JVAR">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Как использовать ИИ в систематическом обзоре или синтезе данных, не потеряв доверия к нему: поиск, отбор, извлечение данных и текст, что на каждом шаге должен проверить человек и как об этом сообщить.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/systematic-review-with-ai.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/sistematicheskiy-obzor-s-ii.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/systematic-review-with-ai.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Систематический обзор с помощью ИИ: что может делать ИИ и что нужно проверить", "description": "Как использовать ИИ в систематическом обзоре или синтезе данных, не потеряв доверия к нему: поиск, отбор, извлечение данных и текст, что на каждом шаге должен проверить человек и как об этом сообщить.", "inLanguage": "ru", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "url": "https://jvar.hornadamx.com/guides/sistematicheskiy-obzor-s-ii.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>На этой странице</summary><ul><li><a href="#principle"><span lang="en">Принцип</span><span lang="ru">Принцип</span></a></li><li><a href="#steps"><span lang="en">По шагам</span><span lang="ru">По шагам</span></a></li><li><a href="#extraction"><span lang="en">Извлечение данных</span><span lang="ru">Извлечение данных</span></a></li><li><a href="#report"><span lang="en">Как описать</span><span lang="ru">Как описать</span></a></li><li><a href="#publish"><span lang="en">Публикация</span><span lang="ru">Публикация</span></a></li><li><a href="#more"><span lang="en">Похожие руководства</span><span lang="ru">Похожие руководства</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Навигационная цепочка"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Руководства</a></nav>
+<h1>Систематический обзор с помощью ИИ: что может делать ИИ и что нужно проверить</h1>
+<p class="hint"><a href="systematic-review-with-ai.html" hreflang="en" lang="en">Read in English</a></p>
+
+<p class="lede">Систематический обзор ценен тем, что его метод явный и повторяемый: читатель видит, где искали, что включили и почему, откуда взято каждое число. ИИ может сэкономить недели отбора и извлечения данных. Без проверки он ломает именно то свойство, ради которого обзор стоит читать.</p>
+<p class="readmeta"><span>Чтение — 2 мин</span><span>Опубликовано <time datetime="2026-12-13">13 декабря 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="principle">Принцип</h2>
+<p>Каждое решение, влияющее на результат, должно прослеживаться до источника, который видел человек. ИИ может предлагать: ключевые слова, какие аннотации выглядят подходящими, какие числа есть в таблице. Человек подтверждает, а обзор сообщает, кто что делал.</p>
+
+<h2 id="steps">По шагам</h2>
+<div class="req">
+<div>Протокол</div><div>Пишется до поиска: вопрос, критерии включения, базы, исходы. ИИ может помочь составить черновик; критерии — ваше решение. Зарегистрируйте или разместите протокол, если так принято в вашей области.</div>
+<div>Поиск</div><div>Выполняется в библиографических базах, точные поисковые строки и даты указываются. ИИ может подсказать синонимы, но сам базой не является, и список статей из чата — не поиск. См. <a href="poisk-literatury-s-ii.html">как искать литературу с помощью ИИ</a>.</div>
+<div>Отбор</div><div>ИИ может ранжировать или предварительно отбирать названия и аннотации. Проверьте его исключения на выборке, опишите как, а решение по каждому полному тексту принимает человек.</div>
+<div>Извлечение</div><div>Самый рискованный шаг; см. ниже.</div>
+<div>Синтез</div><div>Код метаанализа, написанный ИИ, проверяется как любой код — сначала на данных с известным результатом.</div>
+<div>Текст</div><div>Каждое утверждение об исследовании сверяется с этим исследованием.</div>
+</div>
+
+<h2 id="extraction">Извлечение данных: где ошибки ИИ становятся результатами</h2>
+<p>Модель, читающая статью, может взять значение не из той строки, перепутать SD и SE, смешать единицы или выдать число, которого в статье нет вовсе. В обзоре такие ошибки сразу попадают в обобщённую оценку.</p>
+<ul>
+<li>Ведите таблицу извлечения, где для каждого значения указаны статья, таблица или страница и единица, как напечатано.</li>
+<li>Пусть человек сверит каждое извлечённое значение с источником или заранее заданную случайную выборку, и доля ошибок будет указана.</li>
+<li>Переводите единицы и SD/SE своими формулами в таблице, а не внутри модели.</li>
+</ul>
+
+<h2 id="report">Как описать</h2>
+<p>Следуйте стандарту отчётности вашей области; для систематических обзоров это обычно <a href="https://www.prisma-statement.org/">PRISMA 2020</a> <a href="https://doi.org/10.1136/bmj.n71">(Page и соавт., BMJ, 2021)</a> с блок-схемой найденных, отобранных и включённых работ. В методах и в <a href="zayavlenie-ob-ispolzovanii-ii.html">заявлении об ИИ</a> скажите, на каких шагах использовался ИИ, какая модель и версия и как проверялся результат. Приложите поисковые строки, решения отбора и таблицу извлечения; см. <a href="dopolnitelnye-materialy-i-zhurnal-ii.html">что приложить</a>.</p>
+
+<h2 id="publish">Публикация</h2>
+<p>Каждый источник обзора должен существовать и говорить то, что ему приписано: прогоните весь список через проверку DOI до подачи. JVAR публикует статьи типа Evidence Synthesis — систематические обзоры, в которых проверен каждый источник, — в расчётной пищевой науке, биотехнологии и нутрициологии; см. <a href="opublikovat-issledovanie-s-ii.html">как опубликовать работу в JVAR</a>.</p>
+
+<h2 id="more">Похожие руководства</h2>
+<ul><li><a href="poisk-literatury-s-ii.html">Как искать научную литературу с помощью ИИ и не получить выдуманных ссылок</a></li><li><a href="vydumannye-istochniki-chatgpt.html">Как проверить, не выдумал ли ChatGPT источник</a></li><li><a href="dopolnitelnye-materialy-i-zhurnal-ii.html">Что приложить к расчётной статье: файлы расчётов и журнал работы с ИИ</a></li><li><a href="opublikovat-issledovanie-s-ii.html">Как опубликовать расчётную работу, выполненную с ИИ, в JVAR</a></li><li><a href="zayavlenie-ob-ispolzovanii-ii.html">Как написать заявление об использовании ИИ в научной статье</a></li></ul>
+<p><a href="index.html">Все руководства</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

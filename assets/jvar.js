@@ -58,4 +58,62 @@
   headH();
   window.addEventListener("resize", headH);
   document.addEventListener("jvar:lang", headH);
+
+  // ---- contents of a reading page: always open beside the text, folded above it on narrow screens;
+  // the section being read is marked (aria-current) as the page scrolls
+  var toc = document.querySelector(".toc");
+  if (toc) {
+    var wide = window.matchMedia("(min-width: 961px)");
+    var fold = function () { toc.open = wide.matches; };
+    fold();
+    (wide.addEventListener ? wide.addEventListener.bind(wide, "change") : wide.addListener.bind(wide))(fold);
+    toc.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a || wide.matches) return;
+      // fold the list first, then go: folding changes the page height, so the jump is made afterwards
+      var t = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+      if (!t) return;
+      e.preventDefault();
+      toc.open = false;
+      history.pushState(null, "", a.getAttribute("href"));
+      t.scrollIntoView({ block: "start" });
+      t.setAttribute("tabindex", "-1");
+      t.focus({ preventScroll: true });
+    });
+    var links = {}, targets = [];
+    toc.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      var id = decodeURIComponent(a.getAttribute("href").slice(1)), t = id && document.getElementById(id);
+      if (!t) return;
+      (links[id] = links[id] || []).push(a);
+      if (targets.indexOf(t) < 0) targets.push(t);
+    });
+    var current = null;
+    var mark = function () {
+      var line = (parseFloat(getComputedStyle(root).getPropertyValue("--head-h")) || 64) + 24, pick = null;
+      for (var i = 0; i < targets.length; i++) {
+        var t = targets[i];
+        if (!t.offsetParent && t.getClientRects().length === 0) continue; // hidden (other language)
+        if (t.getBoundingClientRect().top <= line + 8) pick = t; else break;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        // at the very bottom the last visible section is the one being read
+        for (var j = targets.length - 1; j >= 0; j--) if (targets[j].getClientRects().length) { pick = targets[j]; break; }
+      }
+      var id = pick ? pick.id : null;
+      if (id === current) return;
+      if (current && links[current]) links[current].forEach(function (a) { a.removeAttribute("aria-current"); });
+      if (id && links[id]) links[id].forEach(function (a) { a.setAttribute("aria-current", "true"); });
+      current = id;
+    };
+    if (targets.length) {
+      var queued = false;
+      window.addEventListener("scroll", function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () { queued = false; mark(); });
+      }, { passive: true });
+      document.addEventListener("jvar:lang", mark);
+      mark();
+    }
+  }
 })();

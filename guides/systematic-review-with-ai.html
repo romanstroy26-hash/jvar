@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A systematic review with AI tools: what AI may do and what must be checked — JVAR</title>
+<meta name="title-en" content="A systematic review with AI tools: what AI may do and what must be checked — JVAR">
+<meta name="title-ru" content="A systematic review with AI tools: what AI may do and what must be checked — JVAR">
+<meta name="description" content="How to use AI in a systematic review or evidence synthesis without losing its credibility: searching, screening, data extraction and writing, what a person must verify at each step, and how to report it.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/systematic-review-with-ai.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/systematic-review-with-ai.html">
+<meta property="og:title" content="A systematic review with AI tools: what AI may do and what must be checked — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="How to use AI in a systematic review or evidence synthesis without losing its credibility: searching, screening, data extraction and writing, what a person must verify at each step, and how to report it.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/systematic-review-with-ai.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/sistematicheskiy-obzor-s-ii.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/systematic-review-with-ai.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A systematic review with AI tools: what AI may do and what must be checked", "description": "How to use AI in a systematic review or evidence synthesis without losing its credibility: searching, screening, data extraction and writing, what a person must verify at each step, and how to report it.", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "url": "https://jvar.hornadamx.com/guides/systematic-review-with-ai.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>On this page</summary><ul><li><a href="#principle"><span lang="en">The principle</span><span lang="ru">The principle</span></a></li><li><a href="#steps"><span lang="en">Step by step</span><span lang="ru">Step by step</span></a></li><li><a href="#extraction"><span lang="en">Data extraction</span><span lang="ru">Data extraction</span></a></li><li><a href="#report"><span lang="en">Reporting</span><span lang="ru">Reporting</span></a></li><li><a href="#publish"><span lang="en">Publishing</span><span lang="ru">Publishing</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Guides</a></nav>
+<h1>A systematic review with AI tools: what AI may do and what must be checked</h1>
+<p class="hint"><a href="sistematicheskiy-obzor-s-ii.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">A systematic review is valuable because its method is explicit and repeatable: a reader can see which studies were searched, which were included and why, and where each number came from. AI can save weeks of screening and extraction. Used without checks, it breaks exactly the property that makes the review worth reading.</p>
+<p class="readmeta"><span>2 min read</span><span>Published <time datetime="2026-12-13">13 December 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="principle">The principle</h2>
+<p>Every decision that affects the result must be traceable to a source a person has looked at. AI can propose: search terms, which abstracts look relevant, which numbers a table contains. A person confirms, and the review reports who did what.</p>
+
+<h2 id="steps">Step by step</h2>
+<div class="req">
+<div>Protocol</div><div>Written before searching: question, inclusion criteria, databases, outcomes. AI can help draft it; the criteria are your decision. Register or post it if your field expects that.</div>
+<div>Search</div><div>Run in bibliographic databases, with the exact strings and dates reported. AI can suggest synonyms; it is not itself a database, and a list of papers from a chat is not a search. See <a href="find-literature-with-ai.html">finding literature with AI</a>.</div>
+<div>Screening</div><div>AI may rank or pre-screen titles and abstracts. Check its exclusions on a sample, report how, and have a person decide on every full text.</div>
+<div>Extraction</div><div>The riskiest step; see below.</div>
+<div>Synthesis</div><div>Code for meta-analysis written by AI is checked like any code: on data with a known result first.</div>
+<div>Writing</div><div>Every statement about a study is checked against that study.</div>
+</div>
+
+<h2 id="extraction">Data extraction: where AI errors become results</h2>
+<p>A model reading a paper can take a value from the wrong row, confuse SD and SE, mix units, or produce a number that is not in the paper at all. In a review these errors go straight into the pooled estimate.</p>
+<ul>
+<li>Keep an extraction table with, for every value, the source paper, table or page, and the unit as printed.</li>
+<li>Have a person verify every extracted value against the source, or a stated random sample with the error rate reported.</li>
+<li>Convert units and SD/SE in your own formulas, in the table, not inside the model.</li>
+</ul>
+
+<h2 id="report">Reporting</h2>
+<p>Follow the reporting standard of your field; for systematic reviews this is usually <a href="https://www.prisma-statement.org/">PRISMA 2020</a> <a href="https://doi.org/10.1136/bmj.n71">(Page et al., BMJ, 2021)</a>, with its flow diagram of records found, screened and included. In the methods and the <a href="ai-use-statement.html">AI-use statement</a>, say at which steps AI was used, which model and version, and how its output was checked. Attach the search strings, the screening decisions and the extraction table; see <a href="supplementary-files-ai-work-log.html">what to attach</a>.</p>
+
+<h2 id="publish">Publishing</h2>
+<p>Every reference in a review must exist and say what is claimed: run the whole list through a DOI check before submitting. JVAR publishes Evidence Synthesis papers, systematic reviews in which every source is verified, in computational food science, biotechnology and nutrition; see <a href="publish-ai-research-jvar.html">how to publish in JVAR</a>.</p>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="find-literature-with-ai.html">How to find scientific literature with AI without getting invented references</a></li><li><a href="chatgpt-fake-references.html">How to tell whether ChatGPT made up a reference</a></li><li><a href="supplementary-files-ai-work-log.html">What to attach to a computational paper: calculation files and an AI work log</a></li><li><a href="publish-ai-research-jvar.html">How to publish computational research done with AI in JVAR</a></li><li><a href="ai-use-statement.html">How to write an AI-use statement for a research paper</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>
