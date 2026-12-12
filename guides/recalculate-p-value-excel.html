@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to recalculate a p-value from t, F, χ² or r in Excel — JVAR</title>
+<meta name="title-en" content="How to recalculate a p-value from t, F, χ² or r in Excel — JVAR">
+<meta name="title-ru" content="How to recalculate a p-value from t, F, χ² or r in Excel — JVAR">
+<meta name="description" content="A complete statistical result can be checked in seconds: the p-value follows from the test statistic and its degrees of freedom. The Excel functions for t, F, χ², r and z, worked examples, and how to read a mismatch.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/recalculate-p-value-excel.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/recalculate-p-value-excel.html">
+<meta property="og:title" content="How to recalculate a p-value from t, F, χ² or r in Excel — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="A complete statistical result can be checked in seconds: the p-value follows from the test statistic and its degrees of freedom. The Excel functions for t, F, χ², r and z, worked examples, and how to read a mismatch.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/recalculate-p-value-excel.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/pereschitat-p-znachenie-v-excel.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/recalculate-p-value-excel.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to recalculate a p-value from t, F, χ² or r in Excel", "description": "A complete statistical result can be checked in seconds: the p-value follows from the test statistic and its degrees of freedom. The Excel functions for t, F, χ², r and z, worked examples, and how to read a mismatch.", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "url": "https://jvar.hornadamx.com/guides/recalculate-p-value-excel.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>On this page</summary><ul><li><a href="#idea"><span lang="en">The idea</span><span lang="ru">The idea</span></a></li><li><a href="#functions"><span lang="en">Excel functions</span><span lang="ru">Excel functions</span></a></li><li><a href="#examples"><span lang="en">Worked examples</span><span lang="ru">Worked examples</span></a></li><li><a href="#r"><span lang="en">Correlation r</span><span lang="ru">Correlation r</span></a></li><li><a href="#mismatch"><span lang="en">Reading a mismatch</span><span lang="ru">Reading a mismatch</span></a></li><li><a href="#tool"><span lang="en">Automatic check</span><span lang="ru">Automatic check</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Guides</a></nav>
+<h1>How to recalculate a p-value from t, F, χ² or r in Excel</h1>
+<p class="hint"><a href="pereschitat-p-znachenie-v-excel.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">When a paper reports “t(18) = 2.10, p = 0.03”, you do not have to trust the p. It follows exactly from the statistic and its degrees of freedom, and any spreadsheet gives it in one formula. This is the quickest check a reader, reviewer or author can make.</p>
+<p class="readmeta"><span>2 min read</span><span>Published <time datetime="2026-12-12">12 December 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="idea">The idea</h2>
+<p>A p-value is the tail area of a known distribution at the reported statistic. Give the distribution its degrees of freedom and the statistic, and it returns p. If the printed p is far from that value, one of the three numbers is wrong. What a complete result looks like and how to get the degrees of freedom right is in <a href="report-statistics-p-values.html">reporting statistics so they can be checked</a>.</p>
+
+<h2 id="functions">Excel functions</h2>
+<div class="req">
+<div>t, two-tailed</div><div><code>=T.DIST.2T(ABS(t); df)</code></div>
+<div>t, one-tailed</div><div><code>=T.DIST.RT(ABS(t); df)</code> — only if the paper says the test was one-tailed</div>
+<div>F (ANOVA, regression)</div><div><code>=F.DIST.RT(F; df1; df2)</code></div>
+<div>χ²</div><div><code>=CHISQ.DIST.RT(chi2; df)</code></div>
+<div>z, two-tailed</div><div><code>=2*(1-NORM.S.DIST(ABS(z); TRUE))</code></div>
+</div>
+<p class="hint">The argument separator is a comma or a semicolon depending on your regional settings.</p>
+
+<h2 id="examples">Worked examples</h2>
+<div class="req">
+<div>t(18) = 2.10</div><div><code>=T.DIST.2T(2.10; 18)</code> = 0.0501. Not significant at 0.05, by a hair; a printed “p &lt; 0.05” would be wrong unless the test was one-tailed (0.025).</div>
+<div>F(3, 36) = 2.95</div><div><code>=F.DIST.RT(2.95; 3; 36)</code> = 0.0456.</div>
+<div>χ²(2) = 6.20</div><div><code>=CHISQ.DIST.RT(6.20; 2)</code> = 0.0450.</div>
+<div>z = 1.96</div><div>= 0.0500.</div>
+</div>
+
+<h2 id="r">Correlation r</h2>
+<p>Convert r to t first: t = r·√(n − 2) / √(1 − r²), with n − 2 degrees of freedom. For r = 0.45 and n = 20: t = 2.14, and <code>=T.DIST.2T(2.14; 18)</code> = 0.046.</p>
+
+<h2 id="mismatch">Reading a mismatch</h2>
+<ul>
+<li><strong>Allow for rounding.</strong> F = 2.95 printed with two decimals may be anything from 2.945 to 2.955; with one decimal, F = 3.0 covers 2.95–3.05. Recalculate at both ends before concluding.</li>
+<li><strong>Look for a reason.</strong> One-tailed tests, Welch's correction (fractional df), Greenhouse–Geisser corrections, or a p adjusted for multiple comparisons are legitimate differences, if stated.</li>
+<li><strong>Typos are common.</strong> A p of 0.003 for a test that gives 0.03, or “&lt;” for “&gt;”. In a field test of 363 open-access papers in food science and nutrition, 34 of 603 complete results did not agree with their own statistics.</li>
+<li><strong>Does it change the conclusion?</strong> A p of 0.046 printed as 0.04 does not; 0.31 printed as 0.04 does.</li>
+</ul>
+
+<h2 id="tool">Automatic check</h2>
+<p>The open program <a href="../submit.html#pipeline">jvar-verify</a> finds every complete result in a manuscript (t, F, χ², r and z, English or Russian, decimal point or comma), recalculates p allowing for the rounding of both printed numbers, and says when the conclusion at 0.05 would change. It follows the method of statcheck. Results given only as “p &lt; 0.05” or as letters cannot be checked this way. If you find a mismatch in a published paper, see <a href="report-error-published-paper.html">how to report it</a>.</p>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="report-statistics-p-values.html">Reporting statistics so they can be checked: test statistics, p-values and totals</a></li><li><a href="significant-figures-mean-sd.html">How many decimals to report: significant figures for mean ± SD and fitted parameters</a></li><li><a href="report-error-published-paper.html">Found an error in a published paper: how to report it properly</a></li><li><a href="review-manuscript-prepared-with-ai.html">For reviewers and editors: how to check a manuscript prepared with AI</a></li><li><a href="verify-chatgpt-calculations.html">Can you trust ChatGPT&#x27;s calculations? How to check numbers and code from AI</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

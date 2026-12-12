@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru" data-lang="ru" data-content-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перевод научной статьи с помощью ИИ: как не исказить смысл — JVAR</title>
+<meta name="title-en" content="Перевод научной статьи с помощью ИИ: как не исказить смысл — JVAR">
+<meta name="title-ru" content="Перевод научной статьи с помощью ИИ: как не исказить смысл — JVAR">
+<meta name="description" content="Машинный перевод и языковые модели делают перевод статьи быстрым, но вносят свои ошибки: термины, числа, единицы, осторожность формулировок, ссылки. Порядок перевода статьи с ИИ и проверки результата, и как это раскрыть.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/perevod-nauchnoy-stati-s-ii.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/perevod-nauchnoy-stati-s-ii.html">
+<meta property="og:title" content="Перевод научной статьи с помощью ИИ: как не исказить смысл — JVAR">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Машинный перевод и языковые модели делают перевод статьи быстрым, но вносят свои ошибки: термины, числа, единицы, осторожность формулировок, ссылки. Порядок перевода статьи с ИИ и проверки результата, и как это раскрыть.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/translate-paper-with-ai.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/perevod-nauchnoy-stati-s-ii.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/translate-paper-with-ai.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Перевод научной статьи с помощью ИИ: как не исказить смысл", "description": "Машинный перевод и языковые модели делают перевод статьи быстрым, но вносят свои ошибки: термины, числа, единицы, осторожность формулировок, ссылки. Порядок перевода статьи с ИИ и проверки результата, и как это раскрыть.", "inLanguage": "ru", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "url": "https://jvar.hornadamx.com/guides/perevod-nauchnoy-stati-s-ii.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>На этой странице</summary><ul><li><a href="#risks"><span lang="en">Что ломается</span><span lang="ru">Что ломается</span></a></li><li><a href="#before"><span lang="en">До перевода</span><span lang="ru">До перевода</span></a></li><li><a href="#procedure"><span lang="en">Порядок</span><span lang="ru">Порядок</span></a></li><li><a href="#check"><span lang="en">Что проверить</span><span lang="ru">Что проверить</span></a></li><li><a href="#disclose"><span lang="en">Раскрытие</span><span lang="ru">Раскрытие</span></a></li><li><a href="#more"><span lang="en">Похожие руководства</span><span lang="ru">Похожие руководства</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Навигационная цепочка"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Руководства</a></nav>
+<h1>Перевод научной статьи с помощью ИИ: как не исказить смысл</h1>
+<p class="hint"><a href="translate-paper-with-ai.html" hreflang="en" lang="en">Read in English</a></p>
+
+<p class="lede">Многие авторы пишут на родном языке и переводят статью для международного журнала. ИИ делает перевод гладким за минуты. Гладкость и опасна: неверный термин или ослабленное утверждение читаются так же легко, как верные.</p>
+<p class="readmeta"><span>Чтение — 2 мин</span><span>Опубликовано <time datetime="2026-12-12">12 декабря 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="risks">Что ломается</h2>
+<div class="req">
+<div>Термины</div><div>Термин переведён обычным словом или два термина слились: «достоверно» как «reliably» вместо «significantly», «навеска» как «weight».</div>
+<div>Числа и единицы</div><div>Десятичные запятые превратились в точки внутри списка или в разделители тысяч; единицы пересчитаны или потеряны.</div>
+<div>Осторожность формулировок</div><div>«может указывать» стало «shows»; «не обнаружено» стало «absent». Утверждение стало сильнее данных.</div>
+<div>Добавленное</div><div>Модель, «улучшая» текст, добавляет пояснение, связку или ссылку, которых не было в оригинале.</div>
+<div>Имена и названия</div><div>Авторы, организации и стандарты транслитерированы по-разному; ГОСТ получил выдуманное английское название.</div>
+</div>
+
+<h2 id="before">До перевода</h2>
+<ul>
+<li>Составьте короткий глоссарий ключевых терминов с английскими эквивалентами, которые используют цитируемые вами статьи.</li>
+<li>Переводите окончательную версию: перевод черновиков умножает проверку.</li>
+<li>Проверьте политику журнала по ИИ: большинство разрешает языковую помощь, некоторые просят её указать.</li>
+</ul>
+
+<h2 id="procedure">Порядок, который работает</h2>
+<ol>
+<li>Переводите по разделам, давая глоссарий и прося модель переводить, а не редактировать и не улучшать.</li>
+<li>Попросите перечислить каждый термин, в котором она не уверена, и каждое место, где она изменила строение предложения.</li>
+<li>Читайте перевод рядом с оригиналом, абзац за абзацем.</li>
+<li>Аннотацию и выводы переведите обратно на свой язык другим инструментом и сравните смысл.</li>
+<li>Попросите коллегу, который пишет по-английски в вашей области, прочитать методы и результаты.</li>
+</ol>
+
+<h2 id="check">Что проверить построчно</h2>
+<ul>
+<li>Каждое число, единицу и десятичный разделитель в тексте и таблицах. См. <a href="znachaschie-tsifry-okruglenie.html">значащие цифры</a>.</li>
+<li>Каждый статистический результат: критерий, степени свободы, статистику, p.</li>
+<li>Силу каждого утверждения: модальные глаголы, «may», «suggests», «indicates».</li>
+<li>Список литературы не тронут: при переводе источники не должны добавляться, пропадать или переставляться.</li>
+<li>Сокращения расшифрованы при первом упоминании по-английски.</li>
+</ul>
+
+<h2 id="disclose">Раскрытие</h2>
+<p>Укажите инструмент и версию, то, что он использовался для перевода, и то, что авторы проверили перевод. Если журнал не требует раскрывать простую языковую правку, уточните, относится ли к ней перевод: правила различаются (см. <a href="politiki-izdatelstv-po-ii.html">что разрешают издательства</a>). Шаблон — в руководстве <a href="zayavlenie-ob-ispolzovanii-ii.html">как написать заявление об использовании ИИ</a>. После перевода повторите проверки перед подачей: <a href="proverka-stati-pered-podachey.html">как проверить свою статью</a>.</p>
+
+<h2 id="more">Похожие руководства</h2>
+<ul><li><a href="prompty-dlya-nauchnoy-raboty.html">Промпты для научной работы: как спрашивать ИИ, чтобы ответ можно было проверить</a></li><li><a href="zayavlenie-ob-ispolzovanii-ii.html">Как написать заявление об использовании ИИ в научной статье</a></li><li><a href="znachaschie-tsifry-okruglenie.html">Сколько знаков после запятой: значащие цифры для «среднее ± SD» и параметров модели</a></li><li><a href="soprovoditelnoe-pismo-v-zhurnal.html">Как написать сопроводительное письмо в журнал для статьи, подготовленной с ИИ</a></li><li><a href="politiki-izdatelstv-po-ii.html">Можно ли публиковать статью, сделанную с ИИ: что разрешают крупные издательства</a></li></ul>
+<p><a href="index.html">Все руководства</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

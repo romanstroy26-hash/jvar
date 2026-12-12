@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru" data-lang="ru" data-content-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сколько знаков после запятой: значащие цифры для «среднее ± SD» и параметров модели — JVAR</title>
+<meta name="title-en" content="Сколько знаков после запятой: значащие цифры для «среднее ± SD» и параметров модели — JVAR">
+<meta name="title-ru" content="Сколько знаков после запятой: значащие цифры для «среднее ± SD» и параметров модели — JVAR">
+<meta name="description" content="Практическое правило округления результатов в статье: сначала округлить SD или погрешность, затем среднее до того же разряда. Разобранные примеры, p-значения и статистики, параметры моделей и ошибки округления, которые вносят инструменты ИИ.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/znachaschie-tsifry-okruglenie.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/znachaschie-tsifry-okruglenie.html">
+<meta property="og:title" content="Сколько знаков после запятой: значащие цифры для «среднее ± SD» и параметров модели — JVAR">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Практическое правило округления результатов в статье: сначала округлить SD или погрешность, затем среднее до того же разряда. Разобранные примеры, p-значения и статистики, параметры моделей и ошибки округления, которые вносят инструменты ИИ.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/significant-figures-mean-sd.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/znachaschie-tsifry-okruglenie.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/significant-figures-mean-sd.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Сколько знаков после запятой: значащие цифры для «среднее ± SD» и параметров модели", "description": "Практическое правило округления результатов в статье: сначала округлить SD или погрешность, затем среднее до того же разряда. Разобранные примеры, p-значения и статистики, параметры моделей и ошибки округления, которые вносят инструменты ИИ.", "inLanguage": "ru", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "url": "https://jvar.hornadamx.com/guides/znachaschie-tsifry-okruglenie.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>На этой странице</summary><ul><li><a href="#rule"><span lang="en">Правило</span><span lang="ru">Правило</span></a></li><li><a href="#example"><span lang="en">Пример</span><span lang="ru">Пример</span></a></li><li><a href="#stats"><span lang="en">Статистика и p</span><span lang="ru">Статистика и p</span></a></li><li><a href="#params"><span lang="en">Параметры модели</span><span lang="ru">Параметры модели</span></a></li><li><a href="#errors"><span lang="en">Частые ошибки</span><span lang="ru">Частые ошибки</span></a></li><li><a href="#more"><span lang="en">Похожие руководства</span><span lang="ru">Похожие руководства</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Навигационная цепочка"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Руководства</a></nav>
+<h1>Сколько знаков после запятой: значащие цифры для «среднее ± SD» и параметров модели</h1>
+<p class="hint"><a href="significant-figures-mean-sd.html" hreflang="en" lang="en">Read in English</a></p>
+
+<p class="lede">«12,382333 ± 0,116105» выглядит точнее, а говорит меньше, чем «12,38 ± 0,12». Лишние цифры скрывают погрешность, слишком мало цифр лишает читателя того, что нужно для пересчёта. Большинство случаев покрывает одно простое правило.</p>
+<p class="readmeta"><span>Чтение — 2 мин</span><span>Опубликовано <time datetime="2026-12-12">12 декабря 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="rule">Правило</h2>
+<ol>
+<li><strong>Сначала округлите погрешность</strong> (SD, SE, полуширину доверительного интервала) до одной-двух значащих цифр. Две обычно оставляют, если первая цифра 1 или 2.</li>
+<li><strong>Округлите значение до того же разряда,</strong> что и погрешность.</li>
+<li><strong>Округляйте только в конце.</strong> Считайте с полной точностью и округляйте то, что печатаете; не подставляйте округлённое число в следующий шаг.</li>
+<li><strong>Будьте последовательны</strong> в пределах таблицы: одинаковое число знаков для одной величины.</li>
+</ol>
+
+<h2 id="example">Пример</h2>
+<div class="req">
+<div>Повторности</div><div>12,347, 12,512, 12,288 г/100 г</div>
+<div>Посчитано</div><div>среднее 12,382333…, SD 0,116105…</div>
+<div>Погрешность округлена</div><div>SD = 0,12 (две значащие цифры, первая — 1)</div>
+<div>В статье</div><div><strong>12,38 ± 0,12 г/100 г</strong> (среднее ± SD, n = 3)</div>
+</div>
+<p>Укажите, что стоит после ± — SD или SE, и приведите n. SE здесь было бы 0,067, а по одному знаку «±» читатель этого не различит.</p>
+
+<h2 id="stats">Статистики и p-значения</h2>
+<ul>
+<li>Статистики (t, F, χ²) — с двумя знаками после запятой: F(3; 36) = 2,95.</li>
+<li>p — с двумя-тремя значащими цифрами: p = 0,046, p = 0,0012; меньше 0,001 пишите p &lt; 0,001. Никогда не p = 0,000.</li>
+<li>Слишком сильное округление ломает проверку: F = 3 покрывает значения от 2,5 до 3,5, то есть p от 0,025 до 0,075 для F(3; 36). См. <a href="pereschitat-p-znachenie-v-excel.html">как пересчитать p-значение</a>.</li>
+</ul>
+
+<h2 id="params">Параметры модели</h2>
+<p>Найденный параметр приводите со стандартной ошибкой или доверительным интервалом, округляя по тому же правилу: энергия активации 57,43 кДж/моль со стандартной ошибкой 3,86 записывается как 57 ± 4 кДж/моль или 57,4 ± 3,9, если для пересчёта нужно больше знаков. Значения с полной точностью держите в файле расчёта; см. <a href="energiya-aktivatsii-edinitsy.html">энергия активации и единицы</a>.</p>
+
+<h2 id="errors">Частые ошибки</h2>
+<div class="req">
+<div>Цифры из программы</div><div>Шесть знаков, скопированные из таблицы или из ответа модели, обещают точность, которой у измерения не было.</div>
+<div>Слишком раннее округление</div><div>Округлённое промежуточное значение идёт в следующий шаг и меняет последние знаки результата, и статья перестаёт совпадать со своим же файлом.</div>
+<div>Разное округление в тексте и таблице</div><div>12,4 в аннотации, 12,38 в таблице: читатель подозревает два разных расчёта.</div>
+<div>Таблица, переоформленная ИИ</div><div>Модель, которую попросили «привести таблицу в порядок», может округлить, отбросить нули в конце или заменить десятичные запятые точками. Сверьте после этого каждое число.</div>
+</div>
+<p class="hint">Округление до заданного числа знаков в Excel: <code>=ОКРУГЛ(значение; 2)</code>. Формат ячейки меняет только то, что видно; ОКРУГЛ меняет значение, которое пойдёт дальше.</p>
+
+<h2 id="more">Похожие руководства</h2>
+<ul><li><a href="statistika-p-znacheniya.html">Как оформить статистику, чтобы её можно было проверить: критерии, p-значения и итоги</a></li><li><a href="pereschitat-p-znachenie-v-excel.html">Как пересчитать p-значение по t, F, χ² или r в Excel</a></li><li><a href="proverka-raschetov-chatgpt.html">Можно ли доверять расчётам ChatGPT: как проверить числа и код, полученные от ИИ</a></li><li><a href="proverka-raschetov-v-excel.html">Как проверить расчёты в Excel перед подачей статьи</a></li><li><a href="energiya-aktivatsii-edinitsy.html">Энергия активации по уравнению Аррениуса: единицы и типичные ошибки</a></li></ul>
+<p><a href="index.html">Все руководства</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

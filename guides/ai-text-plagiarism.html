@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is AI-generated text plagiarism? What the rules say and how papers are actually checked — JVAR</title>
+<meta name="title-en" content="Is AI-generated text plagiarism? What the rules say and how papers are actually checked — JVAR">
+<meta name="title-ru" content="Is AI-generated text plagiarism? What the rules say and how papers are actually checked — JVAR">
+<meta name="description" content="Undisclosed AI text is not automatically plagiarism, but authors answer for plagiarism in anything a model wrote, and hiding AI use can be misconduct. What ICMJE and WAME say, what similarity checkers do and do not find, and how to stay safe.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/ai-text-plagiarism.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/ai-text-plagiarism.html">
+<meta property="og:title" content="Is AI-generated text plagiarism? What the rules say and how papers are actually checked — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Undisclosed AI text is not automatically plagiarism, but authors answer for plagiarism in anything a model wrote, and hiding AI use can be misconduct. What ICMJE and WAME say, what similarity checkers do and do not find, and how to stay safe.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/ai-text-plagiarism.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/tekst-ii-i-plagiat.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/ai-text-plagiarism.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Is AI-generated text plagiarism? What the rules say and how papers are actually checked", "description": "Undisclosed AI text is not automatically plagiarism, but authors answer for plagiarism in anything a model wrote, and hiding AI use can be misconduct. What ICMJE and WAME say, what similarity checkers do and do not find, and how to stay safe.", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "url": "https://jvar.hornadamx.com/guides/ai-text-plagiarism.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>On this page</summary><ul><li><a href="#short"><span lang="en">Short answer</span><span lang="ru">Short answer</span></a></li><li><a href="#rules"><span lang="en">What the rules say</span><span lang="ru">What the rules say</span></a></li><li><a href="#similarity"><span lang="en">Similarity checkers</span><span lang="ru">Similarity checkers</span></a></li><li><a href="#risks"><span lang="en">Where AI text plagiarises</span><span lang="ru">Where AI text plagiarises</span></a></li><li><a href="#safe"><span lang="en">Staying safe</span><span lang="ru">Staying safe</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Guides</a></nav>
+<h1>Is AI-generated text plagiarism? What the rules say and how papers are actually checked</h1>
+<p class="hint"><a href="tekst-ii-i-plagiat.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">Students and authors ask whether using ChatGPT counts as plagiarism, and supervisors ask how to tell. The honest answer has two parts: using AI is not plagiarism in itself, hiding it may be misconduct, and a model can reproduce other people's text and ideas without saying so.</p>
+<p class="readmeta"><span>2 min read</span><span>Published <time datetime="2026-12-12">12 December 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="short">Short answer</h2>
+<ul>
+<li>Plagiarism is presenting someone else's words, ideas or results as your own. A model is not “someone” in that sense, but its output can contain others' words and ideas.</li>
+<li>Most journals and universities require AI use to be disclosed. Undisclosed use breaks that rule even if no sentence is copied.</li>
+<li>The author is responsible for everything in the paper, including what a model wrote.</li>
+</ul>
+
+<h2 id="rules">What the rules say</h2>
+<div class="req">
+<div><a href="https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html">ICMJE</a></div><div>Authors should be able to assert that there is no plagiarism in their paper, including in text and images produced by AI. Journals should require disclosure; not disclosing may need corrective action and may be treated as misconduct.</div>
+<div><a href="https://wame.org/page3.php?id=106">WAME</a> (2023)</div><div>Chatbots cannot be authors; authors should be transparent about their use and are responsible for accuracy, correct attribution and the absence of plagiarism in material a chatbot produced.</div>
+<div>Universities</div><div>Rules for theses and coursework differ between institutions and departments; read your own. See <a href="chatgpt-in-thesis.html">ChatGPT in a thesis</a>.</div>
+</div>
+
+<h2 id="similarity">What similarity checkers do</h2>
+<p>Similarity checkers used by publishers and universities compare a text with indexed sources and report matching passages. They find copied and lightly edited text. They do not prove that text was written by AI, and freshly generated text usually matches nothing. AI detectors, a different tool, guess at authorship and make many errors: see <a href="ai-detectors-reliability.html">how reliable AI detectors are</a>. Neither tool replaces reading.</p>
+
+<h2 id="risks">Where AI text slides into plagiarism</h2>
+<ul>
+<li><strong>Close paraphrase of a source</strong> a model summarised, with no citation.</li>
+<li><strong>Ideas without attribution:</strong> a well-known model or argument presented as the author's own reasoning.</li>
+<li><strong>Wrong attribution:</strong> a real idea credited to a paper that does not contain it, or an invented reference (see <a href="chatgpt-fake-references.html">fake references</a>).</li>
+<li><strong>Self-plagiarism</strong> when a model rewords the author's own earlier paper without saying so.</li>
+</ul>
+
+<h2 id="safe">Staying safe</h2>
+<ol>
+<li>Disclose AI use as the journal or university asks: <a href="ai-use-statement.html">the AI-use statement</a>.</li>
+<li>Cite the source of every idea and number; check each citation against the source.</li>
+<li>Run your own similarity check if your institution provides one, and rewrite or quote what matches.</li>
+<li>Keep the conversations: they show what you asked and what you changed.</li>
+</ol>
+<p>For readers checking someone else's paper, substance matters more than style: <a href="check-paper-written-with-ai.html">how to check a paper written with AI</a>.</p>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="ai-detectors-reliability.html">AI text detectors: why they cannot be trusted and what to check instead</a></li><li><a href="ai-use-statement.html">How to write an AI-use statement for a research paper</a></li><li><a href="check-paper-written-with-ai.html">How to check a paper written with AI: what can and cannot be verified</a></li><li><a href="chatgpt-in-thesis.html">Using ChatGPT in a thesis or dissertation: what to disclose and what to check</a></li><li><a href="supervisor-check-thesis-chatgpt.html">For supervisors: how to check a student thesis made with ChatGPT</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

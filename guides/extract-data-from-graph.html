@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to extract data from a graph in a paper to check its calculations — JVAR</title>
+<meta name="title-en" content="How to extract data from a graph in a paper to check its calculations — JVAR">
+<meta name="title-ru" content="How to extract data from a graph in a paper to check its calculations — JVAR">
+<meta name="description" content="When a paper gives its data only as a figure, the points can still be read off and the reported parameters recalculated. How to digitize a plot accurately, what precision to expect, and how to judge a mismatch without overstating it.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/extract-data-from-graph.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/extract-data-from-graph.html">
+<meta property="og:title" content="How to extract data from a graph in a paper to check its calculations — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="When a paper gives its data only as a figure, the points can still be read off and the reported parameters recalculated. How to digitize a plot accurately, what precision to expect, and how to judge a mismatch without overstating it.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/extract-data-from-graph.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/izvlech-dannye-iz-grafika.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/extract-data-from-graph.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to extract data from a graph in a paper to check its calculations", "description": "When a paper gives its data only as a figure, the points can still be read off and the reported parameters recalculated. How to digitize a plot accurately, what precision to expect, and how to judge a mismatch without overstating it.", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "url": "https://jvar.hornadamx.com/guides/extract-data-from-graph.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>On this page</summary><ul><li><a href="#when"><span lang="en">When it helps</span><span lang="ru">When it helps</span></a></li><li><a href="#tools"><span lang="en">Tools</span><span lang="ru">Tools</span></a></li><li><a href="#how"><span lang="en">Step by step</span><span lang="ru">Step by step</span></a></li><li><a href="#precision"><span lang="en">Precision</span><span lang="ru">Precision</span></a></li><li><a href="#judge"><span lang="en">Judging the result</span><span lang="ru">Judging the result</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Guides</a></nav>
+<h1>How to extract data from a graph in a paper to check its calculations</h1>
+<p class="hint"><a href="izvlech-dannye-iz-grafika.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">Many papers report rate constants, kinetic curves or calibration lines only as figures. Reading the points off the plot lets you refit the model and compare the parameters with those printed, which is often the only way to check them.</p>
+<p class="readmeta"><span>2 min read</span><span>Published <time datetime="2026-12-12">12 December 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="when">When it helps</h2>
+<ul>
+<li>An Arrhenius plot or a degradation curve, and the paper gives Ea, k or a shelf life you want to check.</li>
+<li>A calibration line with a printed equation and R².</li>
+<li>Bars with error bars, to check that means and SD in the text agree with the figure.</li>
+</ul>
+<p>Ask the authors for the data first if the paper is recent; digitizing is the fallback.</p>
+
+<h2 id="tools">Tools</h2>
+<p><a href="https://automeris.io/">WebPlotDigitizer</a> is the widely used tool for reading data from chart images; versions 4 and earlier are open source (AGPL), and the current version requires an account on its site. A spreadsheet works too for a few points: read pixel positions in an image editor and convert them using two known tick marks on each axis. Do not ask a general chatbot to “read the values” from an image: it may return plausible numbers that are not on the plot.</p>
+
+<h2 id="how">Step by step</h2>
+<ol>
+<li>Take the largest figure available, from the PDF at high zoom or the publisher's full-size image.</li>
+<li>Calibrate each axis with two tick marks far apart. Mark whether the axis is logarithmic and in what units (1/T in 1/K or 1000/T?).</li>
+<li>Click the centre of each marker. Record the points in a table with the figure number.</li>
+<li>Read each point twice and average; note the spread.</li>
+<li>Refit the model the paper names, with the same units and the same equation form.</li>
+</ol>
+
+<h2 id="precision">Precision to expect</h2>
+<p>About one per cent of the axis range for a clean figure, worse for crowded or low-resolution ones. Overlapping markers and thick lines add error. Parameters fitted from digitized points carry this error, so compare ranges, not the last digit.</p>
+
+<h2 id="judge">Judging the result</h2>
+<div class="req">
+<div>Agrees within a few per cent</div><div>Consistent; nothing to report.</div>
+<div>Differs by a constant factor</div><div>Look for units: 1000/T, log₁₀ against ln, J against kJ. See <a href="activation-energy-units.html">activation energy and units</a>.</div>
+<div>Differs and no reason found</div><div>Recheck the digitizing, then write to the authors with the table of points and your calculation; see <a href="report-error-published-paper.html">reporting an error</a>.</div>
+</div>
+<p>Say in your report that the values were digitized from a figure and give the precision; a reader then knows what the comparison can and cannot show.</p>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="activation-energy-units.html">Activation energy from the Arrhenius equation: units and common errors</a></li><li><a href="verify-chatgpt-calculations.html">Can you trust ChatGPT&#x27;s calculations? How to check numbers and code from AI</a></li><li><a href="report-error-published-paper.html">Found an error in a published paper: how to report it properly</a></li><li><a href="ai-generated-figures-rules.html">AI-generated figures in a paper: what publishers allow for schemes, plots and images</a></li><li><a href="check-spreadsheet-calculations.html">How to check the spreadsheet calculations behind a paper</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

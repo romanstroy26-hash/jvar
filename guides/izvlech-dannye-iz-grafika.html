@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru" data-lang="ru" data-content-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как снять данные с графика в статье, чтобы проверить расчёты — JVAR</title>
+<meta name="title-en" content="Как снять данные с графика в статье, чтобы проверить расчёты — JVAR">
+<meta name="title-ru" content="Как снять данные с графика в статье, чтобы проверить расчёты — JVAR">
+<meta name="description" content="Когда статья даёт данные только рисунком, точки всё равно можно снять и пересчитать заявленные параметры. Как оцифровать график аккуратно, какой точности ждать и как оценить расхождение, не преувеличивая его.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/izvlech-dannye-iz-grafika.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/izvlech-dannye-iz-grafika.html">
+<meta property="og:title" content="Как снять данные с графика в статье, чтобы проверить расчёты — JVAR">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Когда статья даёт данные только рисунком, точки всё равно можно снять и пересчитать заявленные параметры. Как оцифровать график аккуратно, какой точности ждать и как оценить расхождение, не преувеличивая его.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/extract-data-from-graph.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/izvlech-dannye-iz-grafika.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/extract-data-from-graph.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Как снять данные с графика в статье, чтобы проверить расчёты", "description": "Когда статья даёт данные только рисунком, точки всё равно можно снять и пересчитать заявленные параметры. Как оцифровать график аккуратно, какой точности ждать и как оценить расхождение, не преувеличивая его.", "inLanguage": "ru", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "url": "https://jvar.hornadamx.com/guides/izvlech-dannye-iz-grafika.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>На этой странице</summary><ul><li><a href="#when"><span lang="en">Когда это нужно</span><span lang="ru">Когда это нужно</span></a></li><li><a href="#tools"><span lang="en">Инструменты</span><span lang="ru">Инструменты</span></a></li><li><a href="#how"><span lang="en">По шагам</span><span lang="ru">По шагам</span></a></li><li><a href="#precision"><span lang="en">Точность</span><span lang="ru">Точность</span></a></li><li><a href="#judge"><span lang="en">Оценка результата</span><span lang="ru">Оценка результата</span></a></li><li><a href="#more"><span lang="en">Похожие руководства</span><span lang="ru">Похожие руководства</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Навигационная цепочка"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Руководства</a></nav>
+<h1>Как снять данные с графика в статье, чтобы проверить расчёты</h1>
+<p class="hint"><a href="extract-data-from-graph.html" hreflang="en" lang="en">Read in English</a></p>
+
+<p class="lede">Многие статьи приводят константы скорости, кинетические кривые или градуировочные прямые только рисунком. Сняв точки с графика, можно заново подобрать модель и сравнить параметры с напечатанными — часто это единственный способ их проверить.</p>
+<p class="readmeta"><span>Чтение — 2 мин</span><span>Опубликовано <time datetime="2026-12-12">12 декабря 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="when">Когда это нужно</h2>
+<ul>
+<li>График Аррениуса или кривая разрушения, а в статье Ea, k или срок годности, которые вы хотите проверить.</li>
+<li>Градуировочная прямая с напечатанным уравнением и R².</li>
+<li>Столбцы с планками погрешностей — чтобы сверить средние и SD в тексте с рисунком.</li>
+</ul>
+<p>Если статья свежая, сначала попросите данные у авторов; оцифровка — запасной путь.</p>
+
+<h2 id="tools">Инструменты</h2>
+<p><a href="https://automeris.io/">WebPlotDigitizer</a> — распространённый инструмент для снятия данных с изображений графиков; версии 4 и ранее открыты (AGPL), текущая версия требует регистрации на сайте. Для нескольких точек подойдёт и таблица: определите положение точек в пикселях в графическом редакторе и пересчитайте по двум известным делениям на каждой оси. Не просите чат-бот общего назначения «прочитать значения» с картинки: он может выдать правдоподобные числа, которых на графике нет.</p>
+
+<h2 id="how">По шагам</h2>
+<ol>
+<li>Возьмите самый крупный вариант рисунка: из PDF при большом увеличении или полноразмерное изображение на сайте издательства.</li>
+<li>Откалибруйте каждую ось по двум далеко разнесённым делениям. Отметьте, логарифмическая ли ось и в каких она единицах (1/T в 1/К или 1000/T?).</li>
+<li>Щёлкайте по центру каждого маркера. Записывайте точки в таблицу с номером рисунка.</li>
+<li>Снимите каждую точку дважды и усредните; запишите разброс.</li>
+<li>Подберите модель, названную в статье, в тех же единицах и в той же форме уравнения.</li>
+</ol>
+
+<h2 id="precision">Какой точности ждать</h2>
+<p>Около одного процента от диапазона оси для чистого рисунка, хуже — для перегруженного или мелкого. Перекрывающиеся маркеры и толстые линии добавляют ошибку. Параметры, подобранные по оцифрованным точкам, несут эту ошибку, поэтому сравнивайте диапазоны, а не последний знак.</p>
+
+<h2 id="judge">Оценка результата</h2>
+<div class="req">
+<div>Совпадает в пределах нескольких процентов</div><div>Согласуется; сообщать не о чем.</div>
+<div>Отличается в постоянное число раз</div><div>Ищите единицы: 1000/T, lg вместо ln, Дж вместо кДж. См. <a href="energiya-aktivatsii-edinitsy.html">энергия активации и единицы</a>.</div>
+<div>Отличается, причины не видно</div><div>Перепроверьте оцифровку, затем напишите авторам, приложив таблицу точек и расчёт; см. <a href="oshibka-v-opublikovannoy-state.html">как сообщить об ошибке</a>.</div>
+</div>
+<p>В своём отчёте укажите, что значения сняты с рисунка, и назовите точность: тогда читатель знает, что сравнение может показать, а что нет.</p>
+
+<h2 id="more">Похожие руководства</h2>
+<ul><li><a href="energiya-aktivatsii-edinitsy.html">Энергия активации по уравнению Аррениуса: единицы и типичные ошибки</a></li><li><a href="proverka-raschetov-chatgpt.html">Можно ли доверять расчётам ChatGPT: как проверить числа и код, полученные от ИИ</a></li><li><a href="oshibka-v-opublikovannoy-state.html">Нашли ошибку в опубликованной статье: как корректно сообщить</a></li><li><a href="izobrazheniya-ii-v-state.html">Изображения ИИ в статье: что издательства разрешают для схем, графиков и снимков</a></li><li><a href="proverka-raschetov-v-excel.html">Как проверить расчёты в Excel перед подачей статьи</a></li></ul>
+<p><a href="index.html">Все руководства</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

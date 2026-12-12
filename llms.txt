@@ -49,6 +49,16 @@ JVAR does not ask whether authors used AI; it asks them to disclose exactly how 
 - [How to find scientific literature with AI without getting invented references](https://jvar.hornadamx.com/guides/find-literature-with-ai.html)
 - [How to get a DOI on Zenodo for a preprint, data or calculation files](https://jvar.hornadamx.com/guides/preprint-zenodo-doi.html)
 - [How to check whether a paper was retracted before you cite it](https://jvar.hornadamx.com/guides/check-retracted-paper.html)
+- [How to recalculate a p-value from t, F, χ² or r in Excel](https://jvar.hornadamx.com/guides/recalculate-p-value-excel.html)
+- [How many decimals to report: significant figures for mean ± SD and fitted parameters](https://jvar.hornadamx.com/guides/significant-figures-mean-sd.html)
+- [Prompts for research work: how to ask AI so that the answer can be checked](https://jvar.hornadamx.com/guides/prompts-for-research-checkable.html)
+- [Translating a research paper with AI: how not to change the meaning](https://jvar.hornadamx.com/guides/translate-paper-with-ai.html)
+- [Who is an author when AI was used: authorship criteria and CRediT contribution roles](https://jvar.hornadamx.com/guides/authorship-contributions-credit.html)
+- [ORCID: what it is, how to register, and why a first paper needs one](https://jvar.hornadamx.com/guides/orcid-researcher-id.html)
+- [Conflict of interest statement: what to declare and example wording](https://jvar.hornadamx.com/guides/conflict-of-interest-statement.html)
+- [AI-generated figures in a paper: what publishers allow for schemes, plots and images](https://jvar.hornadamx.com/guides/ai-generated-figures-rules.html)
+- [How to extract data from a graph in a paper to check its calculations](https://jvar.hornadamx.com/guides/extract-data-from-graph.html)
+- [Is AI-generated text plagiarism? What the rules say and how papers are actually checked](https://jvar.hornadamx.com/guides/ai-text-plagiarism.html)
 
 ## Optional
 - [Topics for authors](https://jvar.hornadamx.com/topics.html): 120 research topics in scope

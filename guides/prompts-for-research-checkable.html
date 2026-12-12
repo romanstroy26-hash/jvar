@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts for research work: how to ask AI so that the answer can be checked — JVAR</title>
+<meta name="title-en" content="Prompts for research work: how to ask AI so that the answer can be checked — JVAR">
+<meta name="title-ru" content="Prompts for research work: how to ask AI so that the answer can be checked — JVAR">
+<meta name="description" content="How to write prompts for literature, calculations, code and text in a research project so that every answer comes with what is needed to verify it: sources, formulas, units, assumptions and code. With examples of weak and strong prompts.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/prompts-for-research-checkable.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/prompts-for-research-checkable.html">
+<meta property="og:title" content="Prompts for research work: how to ask AI so that the answer can be checked — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="How to write prompts for literature, calculations, code and text in a research project so that every answer comes with what is needed to verify it: sources, formulas, units, assumptions and code. With examples of weak and strong prompts.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.6.0">
+<script src="../assets/jvar.js?v=0.6.0" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/prompts-for-research-checkable.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/prompty-dlya-nauchnoy-raboty.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/prompts-for-research-checkable.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Prompts for research work: how to ask AI so that the answer can be checked", "description": "How to write prompts for literature, calculations, code and text in a research project so that every answer comes with what is needed to verify it: sources, formulas, units, assumptions and code. With examples of weak and strong prompts.", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "url": "https://jvar.hornadamx.com/guides/prompts-for-research-checkable.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><details class="toc" open><summary>On this page</summary><ul><li><a href="#principle"><span lang="en">The principle</span><span lang="ru">The principle</span></a></li><li><a href="#examples"><span lang="en">Weak and strong</span><span lang="ru">Weak and strong</span></a></li><li><a href="#rules"><span lang="en">Rules</span><span lang="ru">Rules</span></a></li><li><a href="#never"><span lang="en">Never ask for</span><span lang="ru">Never ask for</span></a></li><li><a href="#record"><span lang="en">Keep a record</span><span lang="ru">Keep a record</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></details></aside>
+  <article class="doc-body">
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="../index.html">JVAR</a><span aria-hidden="true">/</span><a href="index.html">Guides</a></nav>
+<h1>Prompts for research work: how to ask AI so that the answer can be checked</h1>
+<p class="hint"><a href="prompty-dlya-nauchnoy-raboty.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">The quality of an AI answer in research depends less on clever wording than on one habit: ask for the answer together with what you need to check it. A number without its formula, a claim without its source, code without a test cannot be verified, however good they look.</p>
+<p class="readmeta"><span>2 min read</span><span>Published <time datetime="2026-12-12">12 December 2026</time></span><span><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+
+<h2 id="principle">The principle</h2>
+<p>Ask for the working, not only the result: the formula and units, the assumptions, the code, the place in the paper a summary comes from. Then check the working yourself or with a second tool. The model is fast at producing; you are responsible for verifying.</p>
+
+<h2 id="examples">Weak and strong prompts</h2>
+<div class="req">
+<div>Weak</div><div>“What is the activation energy of vitamin C degradation in orange juice?”</div>
+<div>Strong</div><div>“Here are rate constants at 4, 20 and 37 °C (table). Fit ln k against 1/T with T in kelvin, give Ea in kJ/mol with its standard error, show the Python code and every intermediate value, and state the reaction order you assumed.”</div>
+<div>Weak</div><div>“Give me references on lactic acid fermentation kinetics.”</div>
+<div>Strong</div><div>“Suggest search terms and synonyms for lactic acid fermentation kinetics models for PubMed and Crossref. Do not list papers.”</div>
+<div>Weak</div><div>“Summarise this field.”</div>
+<div>Strong</div><div>“Summarise the attached paper. For every statement, quote the sentence or give the table it comes from. Mark anything that is your inference rather than the paper's claim.”</div>
+</div>
+
+<h2 id="rules">Rules that help</h2>
+<ol>
+<li><strong>Give the data,</strong> do not let the model recall it. Paste the table or attach the paper.</li>
+<li><strong>Name units and conventions:</strong> kelvin, ln or log₁₀, sample or population SD, decimal comma or point.</li>
+<li><strong>Ask for code you can run</strong> and the intermediate values, then run it yourself.</li>
+<li><strong>Ask it to state assumptions and uncertainty</strong> and to say “I do not know” rather than guess.</li>
+<li><strong>Ask for a check that does not depend on itself:</strong> a known textbook case, a back-calculation, a limiting case.</li>
+<li><strong>Use a fresh conversation</strong> for an independent second attempt; a model tends to defend its earlier answer.</li>
+</ol>
+
+<h2 id="never">Never ask it for</h2>
+<ul>
+<li>A reference list to cite as is. See <a href="find-literature-with-ai.html">finding literature with AI</a>.</li>
+<li>Data you did not measure or obtain from a stated source.</li>
+<li>A “result” to put in the paper without a calculation you can repeat.</li>
+<li>Answers to a reviewer's question about your own work that you could not give yourself.</li>
+</ul>
+
+<h2 id="record">Keep a record</h2>
+<p>Export the conversations that produced code, equations, parameter choices or summaries, and note the model and version. These go into the <a href="supplementary-files-ai-work-log.html">AI work log</a> and support the <a href="ai-use-statement.html">AI-use statement</a>. Numbers produced this way still need an independent check: see <a href="verify-chatgpt-calculations.html">checking calculations from AI</a>.</p>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="verify-chatgpt-calculations.html">Can you trust ChatGPT&#x27;s calculations? How to check numbers and code from AI</a></li><li><a href="find-literature-with-ai.html">How to find scientific literature with AI without getting invented references</a></li><li><a href="supplementary-files-ai-work-log.html">What to attach to a computational paper: calculation files and an AI work log</a></li><li><a href="ai-review-your-own-paper.html">Asking AI to review your own paper before submission: what it catches and what it misses</a></li><li><a href="translate-paper-with-ai.html">Translating a research paper with AI: how not to change the meaning</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>
