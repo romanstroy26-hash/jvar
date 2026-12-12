@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you trust ChatGPT's calculations? How to check numbers and code from AI — JVAR</title>
+<meta name="title-en" content="Can you trust ChatGPT's calculations? How to check numbers and code from AI — JVAR">
+<meta name="title-ru" content="Can you trust ChatGPT's calculations? How to check numbers and code from AI — JVAR">
+<meta name="description" content="Language models make arithmetic slips, choose the wrong formula with confidence and write code that runs but computes something else. How to check AI-made calculations before they go into a paper, with a worked example.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/verify-chatgpt-calculations.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/verify-chatgpt-calculations.html">
+<meta property="og:title" content="Can you trust ChatGPT&#x27;s calculations? How to check numbers and code from AI — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Language models make arithmetic slips, choose the wrong formula with confidence and write code that runs but computes something else. How to check AI-made calculations before they go into a paper, with a worked example.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.5.30">
+<script src="../assets/jvar.js?v=0.5.30" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/verify-chatgpt-calculations.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/proverka-raschetov-chatgpt.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/verify-chatgpt-calculations.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Can you trust ChatGPT's calculations? How to check numbers and code from AI", "description": "Language models make arithmetic slips, choose the wrong formula with confidence and write code that runs but computes something else. How to check AI-made calculations before they go into a paper, with a worked example.", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "url": "https://jvar.hornadamx.com/guides/verify-chatgpt-calculations.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><ul><li><a href="#why"><span lang="en">Where it goes wrong</span><span lang="ru">Where it goes wrong</span></a></li><li><a href="#example"><span lang="en">Worked example</span><span lang="ru">Worked example</span></a></li><li><a href="#rules"><span lang="en">Rules that help</span><span lang="ru">Rules that help</span></a></li><li><a href="#code"><span lang="en">Checking code</span><span lang="ru">Checking code</span></a></li><li><a href="#disclose"><span lang="en">Disclosure</span><span lang="ru">Disclosure</span></a></li><li><a href="#tool"><span lang="en">Recalculation</span><span lang="ru">Recalculation</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></aside>
+  <article class="doc-body">
+
+<h1>Can you trust ChatGPT's calculations? How to check numbers and code from AI</h1>
+<p class="hint"><a href="proverka-raschetov-chatgpt.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">A chatbot answers a calculation in the same confident tone whether it is right or wrong. Models with a code tool are much better at arithmetic than models that compute “in their head”, but a correct computation of the wrong formula is still wrong. Every number from AI that goes into a paper needs a check that does not depend on the same model.</p>
+
+<h2 id="why">Where AI calculations go wrong</h2>
+<div class="req">
+<div>Arithmetic in text</div><div>A model that writes the result without running code can drop a digit or round in the middle. The answer looks precise.</div>
+<div>Wrong formula, right arithmetic</div><div>Sample instead of population standard deviation, log₁₀ instead of ln, °C instead of kelvin. The code is correct; the method is not.</div>
+<div>Silent assumptions</div><div>A reaction order, a distribution or a unit chosen without saying so.</div>
+<div>Code that runs</div><div>Code that runs without errors is not code that is correct: a wrong column, a shifted index or a default parameter gives plausible numbers.</div>
+<div>Invented constants</div><div>A gas constant, a molar mass or a literature value quoted from memory, sometimes with a reference that does not exist.</div>
+</div>
+
+<h2 id="example">Worked example: one word changes the answer</h2>
+<p>Three replicate measurements of moisture: 4.1, 4.5 and 4.3 %. Asked for “the standard deviation”, a model may return either value:</p>
+<div class="req">
+<div>Mean</div><div>4.3 %</div>
+<div>Sample SD (n − 1)</div><div>√(0.08 / 2) = <strong>0.20 %</strong> — what is usually reported for replicates; Excel <code>STDEV.S</code></div>
+<div>Population SD (n)</div><div>√(0.08 / 3) = <strong>0.16 %</strong> — Excel <code>STDEV.P</code>, NumPy <code>np.std</code> by default</div>
+</div>
+<p>Both are computed correctly; only one is the right choice for replicates. NumPy's default is the population formula, so code written by a model can give 0.16 without any visible error. Ask which formula was used, then repeat the calculation yourself with the function you chose.</p>
+
+<h2 id="rules">Rules that help</h2>
+<ol>
+<li><strong>Make the model show its working.</strong> Ask for the formula, the units and the code, not just the result.</li>
+<li><strong>Recompute independently.</strong> In a spreadsheet, a calculator or a second program, not by asking the same model again.</li>
+<li><strong>Test on a known answer.</strong> Run the method on a textbook example or published data with a known result before your own data.</li>
+<li><strong>Check units and orders of magnitude.</strong> A value far outside the usual range is a units error until shown otherwise; see <a href="activation-energy-units.html">activation energy and units</a>.</li>
+<li><strong>Take constants from the source.</strong> Physical constants from CODATA or a handbook, literature values from the paper you have read.</li>
+</ol>
+
+<h2 id="code">Checking code written by AI</h2>
+<ul>
+<li>Read every line that touches data: which columns, which rows, which units.</li>
+<li>Print intermediate values and compare one of them with a hand calculation.</li>
+<li>Change one input and see that the output moves in the expected direction.</li>
+<li>Fix the versions of the libraries; defaults change between versions.</li>
+</ul>
+
+<h2 id="disclose">Say what AI calculated and how you checked it</h2>
+<p>A reader needs to know which numbers came from a model and how they were verified: “the GAB fit was written by [model and version] in Python and repeated in Excel; parameters agree within 0.5%”. The guide <a href="ai-use-statement.html">how to write an AI-use statement</a> has a template.</p>
+
+<h2 id="tool">Recalculation before submission</h2>
+<p>The open program <a href="../submit.html#pipeline">jvar-verify</a> recalculates attached Excel workbooks and reports cells whose saved value differs from the formula, recalculates p-values from complete test results, re-adds table totals and recalculates activation energy from tables of rate constants. It checks whether numbers follow from the data; it cannot tell whether the method was the right one. That is the author's job, as the <a href="check-spreadsheet-calculations.html">spreadsheet guide</a> explains.</p>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="check-spreadsheet-calculations.html">How to check the spreadsheet calculations behind a paper</a></li><li><a href="activation-energy-units.html">Activation energy from the Arrhenius equation: units and common errors</a></li><li><a href="report-statistics-p-values.html">Reporting statistics so they can be checked: test statistics, p-values and totals</a></li><li><a href="check-paper-written-with-ai.html">How to check a paper written with AI: what can and cannot be verified</a></li><li><a href="ai-use-statement.html">How to write an AI-use statement for a research paper</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

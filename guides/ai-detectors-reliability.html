@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI text detectors: why they cannot be trusted and what to check instead — JVAR</title>
+<meta name="title-en" content="AI text detectors: why they cannot be trusted and what to check instead — JVAR">
+<meta name="title-ru" content="AI text detectors: why they cannot be trusted and what to check instead — JVAR">
+<meta name="description" content="Published tests show that AI text detectors miss AI text, flag human text and are biased against non-native writers. What the evidence says, why a score is not proof, and what can be checked in a paper instead.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/ai-detectors-reliability.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/ai-detectors-reliability.html">
+<meta property="og:title" content="AI text detectors: why they cannot be trusted and what to check instead — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Published tests show that AI text detectors miss AI text, flag human text and are biased against non-native writers. What the evidence says, why a score is not proof, and what can be checked in a paper instead.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.5.30">
+<script src="../assets/jvar.js?v=0.5.30" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/ai-detectors-reliability.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/detektory-ii-teksta.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/ai-detectors-reliability.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI text detectors: why they cannot be trusted and what to check instead", "description": "Published tests show that AI text detectors miss AI text, flag human text and are biased against non-native writers. What the evidence says, why a score is not proof, and what can be checked in a paper instead.", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "url": "https://jvar.hornadamx.com/guides/ai-detectors-reliability.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><ul><li><a href="#evidence"><span lang="en">What tests show</span><span lang="ru">What tests show</span></a></li><li><a href="#why"><span lang="en">Why they fail</span><span lang="ru">Why they fail</span></a></li><li><a href="#harm"><span lang="en">The harm</span><span lang="ru">The harm</span></a></li><li><a href="#instead"><span lang="en">What to check instead</span><span lang="ru">What to check instead</span></a></li><li><a href="#policy"><span lang="en">For institutions</span><span lang="ru">For institutions</span></a></li><li><a href="#tool"><span lang="en">Free tools</span><span lang="ru">Free tools</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></aside>
+  <article class="doc-body">
+
+<h1>AI text detectors: why they cannot be trusted and what to check instead</h1>
+<p class="hint"><a href="detektory-ii-teksta.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">A detector that says “87% AI-generated” sounds like a measurement. It is a guess about the style of a text, and published tests show that such guesses are wrong often enough that they cannot be used as evidence against a person.</p>
+
+<h2 id="evidence">What published tests show</h2>
+<div class="req">
+<div>The maker withdrew its own detector</div><div>OpenAI's AI text classifier correctly identified 26% of AI-written texts and labelled 9% of human-written texts as AI. It was withdrawn in July 2023 “due to its low rate of accuracy” <a href="https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/">(OpenAI)</a>.</div>
+<div>Bias against non-native writers</div><div>Seven detectors classified human-written TOEFL essays as AI-generated in 61% of cases on average; 97.8% of the essays were flagged by at least one detector, while essays by US school students were classified almost perfectly <a href="https://doi.org/10.1016/j.patter.2023.100779">(Liang et al., Patterns, 2023)</a>.</div>
+<div>Neither accurate nor reliable</div><div>A test of 14 detection tools, including two used in universities, concluded that they are neither accurate nor reliable, and that light editing of AI text makes them much worse <a href="https://doi.org/10.1007/s40979-023-00146-z">(Weber-Wulff et al., International Journal for Educational Integrity, 2023)</a>.</div>
+</div>
+<p>Detectors have changed since these tests, and some do better on some kinds of text. None of them can be checked by the person accused: the score comes with no evidence that could be examined.</p>
+
+<h2 id="why">Why they fail</h2>
+<ul>
+<li>They measure how predictable the wording is. Formal scientific prose, templates, translated text and careful non-native writing are predictable too.</li>
+<li>A human can edit AI text, and AI can edit human text. Most real documents are mixed.</li>
+<li>Models change faster than detectors are retrained.</li>
+</ul>
+
+<h2 id="harm">The harm of a false accusation</h2>
+<div class="callout err">
+<p>A detector score alone should never decide a grade, a rejection or a misconduct case. At a false-positive rate of even a few per cent, an institution that checks thousands of texts will accuse innocent people every term, and the people most at risk are those writing in a second language.</p>
+</div>
+
+<h2 id="instead">What to check instead</h2>
+<p>The things that make AI use harmful in research can be checked directly, with evidence anyone can repeat:</p>
+<div class="req">
+<div>Do the sources exist?</div><div>Every DOI leads to the paper cited; references without a DOI are found by title. See <a href="chatgpt-fake-references.html">how to tell whether ChatGPT made up a reference</a>.</div>
+<div>Do the numbers follow?</div><div>Statistics agree with themselves, totals add up, calculations rerun to the same values.</div>
+<div>Is AI use disclosed?</div><div>A specific statement of tools, tasks and human checks.</div>
+<div>Does the author understand it?</div><div>A conversation about the method and the choices made.</div>
+</div>
+
+<h2 id="policy">For institutions</h2>
+<ul>
+<li>State what AI use is allowed and how it must be disclosed, before work is submitted.</li>
+<li>Treat a detector score, if used at all, as a reason to look closer, never as a finding.</li>
+<li>Base decisions on checkable evidence: invented sources, unsupported numbers, undisclosed use admitted or shown by drafts.</li>
+<li>Give the person a chance to show their drafts, data and files.</li>
+</ul>
+
+<h2 id="tool">Free tools for what can be checked</h2>
+<p>JVAR does not detect AI-written text and does not offer to. Its <a href="../index.html#check">bibliography check</a> verifies DOIs in the browser, and the open program <a href="../submit.html#pipeline">jvar-verify</a> checks references, citations, the AI-use statement and the numbers of a whole manuscript, showing the evidence for every result. See also <a href="check-paper-written-with-ai.html">how to check a paper written with AI</a>.</p>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="check-paper-written-with-ai.html">How to check a paper written with AI: what can and cannot be verified</a></li><li><a href="reviewer-suspects-ai.html">A reviewer says your paper was written by AI: how to respond</a></li><li><a href="supervisor-check-thesis-chatgpt.html">For supervisors: how to check a student thesis made with ChatGPT</a></li><li><a href="chatgpt-fake-references.html">How to tell whether ChatGPT made up a reference</a></li><li><a href="chatgpt-in-thesis.html">Using ChatGPT in a thesis or dissertation: what to disclose and what to check</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

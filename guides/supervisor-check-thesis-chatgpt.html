@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For supervisors: how to check a student thesis made with ChatGPT — JVAR</title>
+<meta name="title-en" content="For supervisors: how to check a student thesis made with ChatGPT — JVAR">
+<meta name="title-ru" content="For supervisors: how to check a student thesis made with ChatGPT — JVAR">
+<meta name="description" content="A practical way for supervisors to check a thesis or term paper prepared with ChatGPT: the reference list, the calculations, the AI-use statement and a few questions at the defence. Why a detector score is not evidence.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/supervisor-check-thesis-chatgpt.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/supervisor-check-thesis-chatgpt.html">
+<meta property="og:title" content="For supervisors: how to check a student thesis made with ChatGPT — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="A practical way for supervisors to check a thesis or term paper prepared with ChatGPT: the reference list, the calculations, the AI-use statement and a few questions at the defence. Why a detector score is not evidence.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.5.30">
+<script src="../assets/jvar.js?v=0.5.30" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/supervisor-check-thesis-chatgpt.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/proverka-vkr-na-chatgpt.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/supervisor-check-thesis-chatgpt.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "For supervisors: how to check a student thesis made with ChatGPT", "description": "A practical way for supervisors to check a thesis or term paper prepared with ChatGPT: the reference list, the calculations, the AI-use statement and a few questions at the defence. Why a detector score is not evidence.", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "url": "https://jvar.hornadamx.com/guides/supervisor-check-thesis-chatgpt.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><ul><li><a href="#goal"><span lang="en">What to aim for</span><span lang="ru">What to aim for</span></a></li><li><a href="#before"><span lang="en">Before checking</span><span lang="ru">Before checking</span></a></li><li><a href="#checks"><span lang="en">Five checks</span><span lang="ru">Five checks</span></a></li><li><a href="#questions"><span lang="en">Questions to ask</span><span lang="ru">Questions to ask</span></a></li><li><a href="#detector"><span lang="en">Detector scores</span><span lang="ru">Detector scores</span></a></li><li><a href="#tool"><span lang="en">Free check</span><span lang="ru">Free check</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></aside>
+  <article class="doc-body">
+
+<h1>For supervisors: how to check a student thesis made with ChatGPT</h1>
+<p class="hint"><a href="proverka-vkr-na-chatgpt.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">A supervisor cannot read every source a student cites, and should not have to guess which paragraphs a chatbot wrote. What a supervisor can do in an hour is check the parts where AI errors do real harm: the references, the numbers and whether the student understands the method.</p>
+
+<h2 id="goal">What to aim for</h2>
+<p>The aim is not to catch the student but to make sure the thesis is true and the student can answer for it. Using AI may be allowed by your university's rules; inventing sources, data or results is not allowed anywhere. Check what your institution currently permits and requires to be disclosed, and tell the student at the start rather than at the defence.</p>
+
+<h2 id="before">Agree on this before the work starts</h2>
+<ul>
+<li>A short statement in the thesis on how AI was used: which tool and version, for what, what the student checked. See <a href="ai-use-statement.html">how to write an AI-use statement</a>.</li>
+<li>Calculation files (spreadsheet or code) handed in with the text.</li>
+<li>References taken from databases or the papers themselves, with a reference manager, not from a chat.</li>
+<li>Drafts kept with dates; the version history of a cloud document is enough.</li>
+</ul>
+
+<h2 id="checks">Five checks that fit in an hour</h2>
+<ol>
+<li><strong>The whole reference list through a DOI check.</strong> Look at every reference whose DOI opens a different paper or is not found. A DOI that leads to another paper is a firm finding; “not found” only means it has to be looked up by hand.</li>
+<li><strong>Three sources at random.</strong> Open them and find the passage the thesis cites. If one of three does not say what the thesis claims, check more.</li>
+<li><strong>One key result recalculated.</strong> Ask for the file and change one input in front of the student; the result should change as the method predicts.</li>
+<li><strong>Statistics written in full.</strong> Results with the test, degrees of freedom, statistic and p can be recalculated; see <a href="report-statistics-p-values.html">reporting statistics so they can be checked</a>.</li>
+<li><strong>Abstract against results.</strong> The numbers in the abstract and conclusions must be the numbers in the tables.</li>
+</ol>
+
+<h2 id="questions">Questions that show understanding</h2>
+<ul>
+<li>Why this model or test, and not the obvious alternative?</li>
+<li>What happens to the main result if this parameter is doubled?</li>
+<li>Which of your sources do you disagree with, and why?</li>
+<li>Show me where this number in the conclusions comes from.</li>
+</ul>
+<p>A student who did the work with AI help but checked it can answer these. A student who pasted the output usually cannot, and that is a fairer basis for a decision than any detector score.</p>
+
+<h2 id="detector">Why a detector score is not evidence</h2>
+<div class="callout err">
+<p>AI text detectors make errors in both directions, and they flag text by non-native writers more often. A percentage from a detector is not proof that a student cheated, and it says nothing about whether the thesis is correct. See <a href="ai-detectors-reliability.html">why AI detectors cannot be trusted</a>.</p>
+</div>
+
+<h2 id="tool">A free check for the reference list</h2>
+<p>The <a href="../index.html#check">bibliography check</a> on the JVAR home page checks a whole list in the browser without registration and shows the evidence for each verdict; only DOIs are sent out. For a full thesis in .docx, the open program <a href="../submit.html#pipeline">jvar-verify</a> also matches citations in the text to the list and recalculates complete statistical results and table totals on your own computer. For checking many theses, see <a href="library-check-thesis-references.html">checking thesis reference lists at scale</a>.</p>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="chatgpt-in-thesis.html">Using ChatGPT in a thesis or dissertation: what to disclose and what to check</a></li><li><a href="library-check-thesis-references.html">For libraries and departments: checking thesis reference lists at scale</a></li><li><a href="chatgpt-fake-references.html">How to tell whether ChatGPT made up a reference</a></li><li><a href="ai-detectors-reliability.html">AI text detectors: why they cannot be trusted and what to check instead</a></li><li><a href="check-paper-written-with-ai.html">How to check a paper written with AI: what can and cannot be verified</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

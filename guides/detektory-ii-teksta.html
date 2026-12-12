@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru" data-lang="ru" data-content-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Детекторы ИИ-текста: почему им нельзя верить и что проверять вместо них — JVAR</title>
+<meta name="title-en" content="Детекторы ИИ-текста: почему им нельзя верить и что проверять вместо них — JVAR">
+<meta name="title-ru" content="Детекторы ИИ-текста: почему им нельзя верить и что проверять вместо них — JVAR">
+<meta name="description" content="Опубликованные проверки показывают: детекторы ИИ-текста пропускают текст ИИ, отмечают текст людей и предвзяты к пишущим не на родном языке. Что говорят данные, почему процент — не доказательство и что проверить в работе вместо этого.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/detektory-ii-teksta.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/detektory-ii-teksta.html">
+<meta property="og:title" content="Детекторы ИИ-текста: почему им нельзя верить и что проверять вместо них — JVAR">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Опубликованные проверки показывают: детекторы ИИ-текста пропускают текст ИИ, отмечают текст людей и предвзяты к пишущим не на родном языке. Что говорят данные, почему процент — не доказательство и что проверить в работе вместо этого.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.5.30">
+<script src="../assets/jvar.js?v=0.5.30" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/ai-detectors-reliability.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/detektory-ii-teksta.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/ai-detectors-reliability.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Детекторы ИИ-текста: почему им нельзя верить и что проверять вместо них", "description": "Опубликованные проверки показывают: детекторы ИИ-текста пропускают текст ИИ, отмечают текст людей и предвзяты к пишущим не на родном языке. Что говорят данные, почему процент — не доказательство и что проверить в работе вместо этого.", "inLanguage": "ru", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "url": "https://jvar.hornadamx.com/guides/detektory-ii-teksta.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><ul><li><a href="#evidence"><span lang="en">Что показали проверки</span><span lang="ru">Что показали проверки</span></a></li><li><a href="#why"><span lang="en">Почему ошибаются</span><span lang="ru">Почему ошибаются</span></a></li><li><a href="#harm"><span lang="en">Вред</span><span lang="ru">Вред</span></a></li><li><a href="#instead"><span lang="en">Что проверять</span><span lang="ru">Что проверять</span></a></li><li><a href="#policy"><span lang="en">Для вузов</span><span lang="ru">Для вузов</span></a></li><li><a href="#tool"><span lang="en">Бесплатные инструменты</span><span lang="ru">Бесплатные инструменты</span></a></li><li><a href="#more"><span lang="en">Похожие руководства</span><span lang="ru">Похожие руководства</span></a></li></ul></aside>
+  <article class="doc-body">
+
+<h1>Детекторы ИИ-текста: почему им нельзя верить и что проверять вместо них</h1>
+<p class="hint"><a href="ai-detectors-reliability.html" hreflang="en" lang="en">Read in English</a></p>
+
+<p class="lede">Детектор, сообщающий «87 % сгенерировано ИИ», выглядит как измерительный прибор. На деле это догадка о стиле текста, и опубликованные проверки показывают, что такие догадки ошибаются слишком часто, чтобы служить доказательством против человека.</p>
+
+<h2 id="evidence">Что показали опубликованные проверки</h2>
+<div class="req">
+<div>Разработчик отозвал собственный детектор</div><div>Классификатор OpenAI правильно определял 26 % текстов, написанных ИИ, и называл ИИ-текстом 9 % текстов людей. В июле 2023 года его отключили из-за низкой точности <a href="https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/">(OpenAI)</a>.</div>
+<div>Предвзятость к пишущим не на родном языке</div><div>Семь детекторов в среднем в 61 % случаев приняли за ИИ-текст эссе экзамена TOEFL, написанные людьми; 97,8 % эссе отметил хотя бы один детектор, а эссе американских школьников классифицировались почти без ошибок <a href="https://doi.org/10.1016/j.patter.2023.100779">(Liang и соавт., Patterns, 2023)</a>.</div>
+<div>Ни точны, ни надёжны</div><div>Проверка 14 инструментов, в том числе двух, используемых в университетах, показала, что они ни точны, ни надёжны, а лёгкая правка ИИ-текста резко ухудшает их работу <a href="https://doi.org/10.1007/s40979-023-00146-z">(Weber-Wulff и соавт., International Journal for Educational Integrity, 2023)</a>.</div>
+</div>
+<p>С тех пор детекторы изменились, и некоторые лучше работают на некоторых видах текста. Но ни один не даёт обвиняемому возможности проверить результат: процент не сопровождается доказательствами, которые можно рассмотреть.</p>
+
+<h2 id="why">Почему они ошибаются</h2>
+<ul>
+<li>Они измеряют, насколько предсказуемы формулировки. Предсказуемы и научный стиль, и шаблоны, и переводной текст, и аккуратный текст на неродном языке.</li>
+<li>Человек может править текст ИИ, а ИИ — текст человека. Большинство настоящих документов смешанные.</li>
+<li>Модели меняются быстрее, чем переобучаются детекторы.</li>
+</ul>
+
+<h2 id="harm">Вред ложного обвинения</h2>
+<div class="callout err">
+<p>Один процент детектора не должен решать ни оценку, ни отклонение статьи, ни дело о нарушении. Даже при нескольких процентах ложных срабатываний организация, проверяющая тысячи работ, каждый семестр будет обвинять невиновных, и больше всех рискуют те, кто пишет не на родном языке.</p>
+</div>
+
+<h2 id="instead">Что проверять вместо этого</h2>
+<p>То, что делает использование ИИ вредным в науке, можно проверить напрямую, с доказательствами, которые любой может повторить:</p>
+<div class="req">
+<div>Существуют ли источники?</div><div>Каждый DOI ведёт на процитированную статью; источники без DOI находятся по названию. См. <a href="vydumannye-istochniki-chatgpt.html">как проверить, не выдумал ли ChatGPT источник</a>.</div>
+<div>Следуют ли числа из данных?</div><div>Статистика согласована, итоги сходятся, расчёты при повторе дают те же значения.</div>
+<div>Раскрыто ли использование ИИ?</div><div>Конкретное заявление: инструменты, задачи, проверка человеком.</div>
+<div>Понимает ли автор работу?</div><div>Разговор о методе и принятых решениях.</div>
+</div>
+
+<h2 id="policy">Для вузов и редакций</h2>
+<ul>
+<li>Заранее скажите, какое использование ИИ разрешено и как его раскрывать.</li>
+<li>Процент детектора, если он вообще используется, — повод посмотреть внимательнее, но не вывод.</li>
+<li>Основывайте решения на проверяемом: выдуманные источники, неподтверждённые числа, нераскрытое использование, признанное или видное по черновикам.</li>
+<li>Дайте человеку возможность показать черновики, данные и файлы.</li>
+</ul>
+
+<h2 id="tool">Бесплатные инструменты для того, что проверить можно</h2>
+<p>JVAR не определяет, написан ли текст ИИ, и не предлагает этого. <a href="../index.html#check">Проверка библиографии</a> сверяет DOI в браузере, а открытая программа <a href="../submit.html#pipeline">jvar-verify</a> проверяет источники, ссылки, заявление об ИИ и числа всей рукописи, показывая основания каждого результата. См. также <a href="proverka-stati-napisannoy-s-ii.html">как проверить статью, написанную с помощью ИИ</a>.</p>
+
+<h2 id="more">Похожие руководства</h2>
+<ul><li><a href="proverka-stati-napisannoy-s-ii.html">Как проверить статью, написанную с помощью ИИ: что можно проверить, а что нет</a></li><li><a href="retsenzent-zapodozril-ii.html">Рецензент заподозрил ИИ: как ответить и что приложить</a></li><li><a href="proverka-vkr-na-chatgpt.html">Руководителю ВКР: как проверить работу студента, сделанную с ChatGPT</a></li><li><a href="vydumannye-istochniki-chatgpt.html">Как проверить, не выдумал ли ChatGPT источник</a></li><li><a href="chatgpt-v-diplomnoy-rabote.html">Можно ли использовать ChatGPT в дипломной работе и диссертации: что раскрыть и что проверить</a></li></ul>
+<p><a href="index.html">Все руководства</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

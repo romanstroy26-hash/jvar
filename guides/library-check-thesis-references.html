@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-content-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For libraries and departments: checking thesis reference lists at scale — JVAR</title>
+<meta name="title-en" content="For libraries and departments: checking thesis reference lists at scale — JVAR">
+<meta name="title-ru" content="For libraries and departments: checking thesis reference lists at scale — JVAR">
+<meta name="description" content="How a library or department can check the reference lists of many theses for invented and mismatched references: a fair procedure, free tools that keep the text private, how to read the results and what to tell students.">
+<link rel="canonical" href="https://jvar.hornadamx.com/guides/library-check-thesis-references.html">
+<meta property="og:site_name" content="JVAR — Journal of Verified AI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jvar.hornadamx.com/guides/library-check-thesis-references.html">
+<meta property="og:title" content="For libraries and departments: checking thesis reference lists at scale — JVAR">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jvar.hornadamx.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JVAR, Journal of Verified AI Research: a verification report with each reference and calculation marked">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="How a library or department can check the reference lists of many theses for invented and mismatched references: a fair procedure, free tools that keep the text private, how to read the results and what to tell students.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/jvar.css?v=0.5.30">
+<script src="../assets/jvar.js?v=0.5.30" defer></script>
+<link rel="alternate" hreflang="en" href="https://jvar.hornadamx.com/guides/library-check-thesis-references.html">
+<link rel="alternate" hreflang="ru" href="https://jvar.hornadamx.com/guides/proverka-spiskov-literatury-vkr.html">
+<link rel="alternate" hreflang="x-default" href="https://jvar.hornadamx.com/guides/library-check-thesis-references.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "For libraries and departments: checking thesis reference lists at scale", "description": "How a library or department can check the reference lists of many theses for invented and mismatched references: a fair procedure, free tools that keep the text private, how to read the results and what to tell students.", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "url": "https://jvar.hornadamx.com/guides/library-check-thesis-references.html", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "publisher": {"@type": "Organization", "name": "JVAR — Journal of Verified AI Research", "url": "https://jvar.hornadamx.com/"}}</script>
+<script>window.goatcounter={path:function(){return location.pathname}}</script>
+<script data-goatcounter="https://jvar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#content"><span lang="en">Skip to content</span><span lang="ru">Перейти к содержанию</span></a>
+<header class="chart-head">
+  <a class="brand" href="../index.html"><span class="brand-mark">JVAR</span><span class="brand-name"><span lang="en">Journal of Verified AI Research</span><span lang="ru">Журнал проверенных ИИ-исследований</span></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-aria-en="Open menu" data-aria-ru="Открыть меню" data-aria-en-open="Close menu" data-aria-ru-open="Закрыть меню"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 2 H19 M1 7 H19 M1 12 H19"/></svg><span lang="en">Journal sections</span><span lang="ru">Разделы журнала</span></button>
+  <nav class="channels" id="site-nav" data-aria-en="Journal sections" data-aria-ru="Разделы журнала" aria-label="Journal sections">
+    <a href="../policy.html"><span class="ch">CH01</span><span lang="en">AI policy</span><span lang="ru">Политика ИИ</span></a>
+    <a href="../authors.html"><span class="ch">CH02</span><span lang="en">For authors</span><span lang="ru">Авторам</span></a>
+    <a href="../verification.html"><span class="ch">CH03</span><span lang="en">Verification</span><span lang="ru">Проверка</span></a>
+    <a href="../editors.html"><span class="ch">CH04</span><span lang="en">Editors</span><span lang="ru">Редакция</span></a>
+    <a href="../submit.html"><span class="ch">CH05</span><span lang="en">Submit</span><span lang="ru">Подача</span></a>
+    <a href="../data.html"><span class="ch">CH06</span><span lang="en">Data processing</span><span lang="ru">Обработка данных</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Язык"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div>
+</header>
+<main class="doc" id="content">
+  <aside class="doc-rail"><div class="ch-big">CH02</div><ul><li><a href="#why"><span lang="en">Why references</span><span lang="ru">Why references</span></a></li><li><a href="#procedure"><span lang="en">A fair procedure</span><span lang="ru">A fair procedure</span></a></li><li><a href="#run"><span lang="en">Running many checks</span><span lang="ru">Running many checks</span></a></li><li><a href="#read"><span lang="en">Reading results</span><span lang="ru">Reading results</span></a></li><li><a href="#students"><span lang="en">What to tell students</span><span lang="ru">What to tell students</span></a></li><li><a href="#privacy"><span lang="en">Privacy</span><span lang="ru">Privacy</span></a></li><li><a href="#more"><span lang="en">Related guides</span><span lang="ru">Related guides</span></a></li></ul></aside>
+  <article class="doc-body">
+
+<h1>For libraries and departments: checking thesis reference lists at scale</h1>
+<p class="hint"><a href="proverka-spiskov-literatury-vkr.html" hreflang="ru" lang="ru">Читать по-русски</a></p>
+
+<p class="lede">A reference list is the one part of a thesis where an AI error can be shown with a link. Checking it is quick, it treats every student the same, and unlike an AI detector it produces evidence that the student can examine and answer.</p>
+
+<h2 id="why">Why start with references</h2>
+<p>An invented reference, or a real DOI attached to someone else's title, is a concrete, checkable fault whoever made it. A list where every DOI leads to the paper cited says nothing about who wrote the text, but it does show that the sources exist. That is a fair, narrow question a library can answer for every thesis.</p>
+
+<h2 id="procedure">A fair procedure</h2>
+<ol>
+<li><strong>Announce it in advance.</strong> Tell students the lists will be checked, how and what counts as a problem.</li>
+<li><strong>Check every thesis the same way</strong>, not only those someone suspects.</li>
+<li><strong>Treat “not found” as “to be looked up”.</strong> Books, standards, older and regional journals often have no DOI; a DOI absent from Crossref may be registered with another agency.</li>
+<li><strong>Treat “DOI leads to another paper” as a question for the student</strong>, not as a verdict: it is often a copying slip.</li>
+<li><strong>Give the student the evidence</strong> and time to correct or explain before any decision.</li>
+</ol>
+
+<h2 id="run">Running many checks</h2>
+<p>For a single list, paste it into the <a href="../index.html#check">bibliography check</a> in the browser. For many theses in .docx, the open program jvar-verify runs on a library computer:</p>
+<pre class="cmd"><code>pip install jvar-verify
+Get-ChildItem *.docx | ForEach-Object { jvar-verify $_.FullName --out ($_.BaseName + ".html") }</code></pre>
+<p>The second line is for PowerShell on Windows and writes one HTML report per thesis. Each report also covers citations in the text against the list and required sections; for a thesis that does not follow a journal structure, ignore the section warnings. The option <code>--find-doi</code> suggests DOIs for references without one, but sends the text of those references to Crossref search.</p>
+
+<h2 id="read">Reading the results</h2>
+<div class="req">
+<div>Matches</div><div>Title, first author and year agree with the registry. Nothing to do.</div>
+<div>Mismatch</div><div>The DOI leads to a record with a different title or author. Open both and compare; this is the finding that matters.</div>
+<div>Minor difference</div><div>A year off by one (online versus print), a transliterated surname. Usually harmless.</div>
+<div>Not found</div><div>Look it up by title in the library catalogue and databases before concluding anything.</div>
+</div>
+
+<h2 id="students">What to tell students</h2>
+<ul>
+<li>Take references from databases or the papers themselves, never from a chat.</li>
+<li>Read what you cite; a real paper can still say something else.</li>
+<li>Run the free check yourself before submitting.</li>
+<li>Disclose AI use as your institution requires; see <a href="chatgpt-in-thesis.html">using ChatGPT in a thesis</a>.</li>
+</ul>
+
+<h2 id="privacy">Privacy</h2>
+<p>The browser check sends only DOIs to Crossref, the DOI system and DataCite; jvar-verify reads the thesis on your own computer and sends only DOIs unless <code>--find-doi</code> or the AI review is turned on. Neither sends the thesis text anywhere else. Details: <a href="../data.html">data processing</a>. Do not upload students' theses to public AI tools or detectors without a legal basis and the students' knowledge.</p>
+
+<h2 id="more">Related guides</h2>
+<ul><li><a href="supervisor-check-thesis-chatgpt.html">For supervisors: how to check a student thesis made with ChatGPT</a></li><li><a href="check-references-doi.html">How to check a reference list and its DOIs</a></li><li><a href="chatgpt-fake-references.html">How to tell whether ChatGPT made up a reference</a></li><li><a href="ai-detectors-reliability.html">AI text detectors: why they cannot be trusted and what to check instead</a></li><li><a href="chatgpt-in-thesis.html">Using ChatGPT in a thesis or dissertation: what to disclose and what to check</a></li></ul>
+<p><a href="index.html">All guides</a></p>
+
+  </article>
+</main>
+<footer class="foot">
+  <span><span lang="en">JVAR is preparing its first issue. Founding organisation, ISSN and editorial board are in preparation.</span><span lang="ru">JVAR готовится к первому выпуску. Учредитель, ISSN и редколлегия в подготовке.</span></span>
+  <span><a href="../publishing.html"><span lang="en">Publishing policy</span><span lang="ru">Издательская политика</span></a> · <a href="../guides/"><span lang="en">Guides</span><span lang="ru">Руководства</span></a> · <span lang="en"><a href="../faq.html">Questions</a></span><span lang="ru"><a href="../voprosy.html">Вопросы</a></span> · <a href="https://github.com/roman-shmyrev/jvar/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить об ошибке</span></a> · <span lang="en">Content CC BY 4.0</span><span lang="ru">Материалы CC BY 4.0</span></span>
+</footer>
+</body>
+</html>

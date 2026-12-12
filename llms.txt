@@ -24,6 +24,21 @@ JVAR does not ask whether authors used AI; it asks them to disclose exactly how 
 - [How to check the spreadsheet calculations behind a paper](https://jvar.hornadamx.com/guides/check-spreadsheet-calculations.html)
 - [Activation energy from the Arrhenius equation: units and common errors](https://jvar.hornadamx.com/guides/activation-energy-units.html)
 - [Reporting statistics so they can be checked: test statistics, p-values and totals](https://jvar.hornadamx.com/guides/report-statistics-p-values.html)
+- [How to check a paper written with AI: what can and cannot be verified](https://jvar.hornadamx.com/guides/check-paper-written-with-ai.html)
+- [For supervisors: how to check a student thesis made with ChatGPT](https://jvar.hornadamx.com/guides/supervisor-check-thesis-chatgpt.html)
+- [Can you trust ChatGPT's calculations? How to check numbers and code from AI](https://jvar.hornadamx.com/guides/verify-chatgpt-calculations.html)
+- [How to check your own paper before submission: free, with a report](https://jvar.hornadamx.com/guides/check-paper-before-submission.html)
+- [A reviewer says your paper was written by AI: how to respond](https://jvar.hornadamx.com/guides/reviewer-suspects-ai.html)
+- [How to publish computational research done with AI in JVAR](https://jvar.hornadamx.com/guides/publish-ai-research-jvar.html)
+- [AI text detectors: why they cannot be trusted and what to check instead](https://jvar.hornadamx.com/guides/ai-detectors-reliability.html)
+- [For reviewers and editors: how to check a manuscript prepared with AI](https://jvar.hornadamx.com/guides/review-manuscript-prepared-with-ai.html)
+- [Can you publish research done with AI? What major publishers allow](https://jvar.hornadamx.com/guides/publisher-ai-policies.html)
+- [How to check a journal before submitting and avoid predatory ones](https://jvar.hornadamx.com/guides/how-to-check-a-journal.html)
+- [Using ChatGPT in a thesis or dissertation: what to disclose and what to check](https://jvar.hornadamx.com/guides/chatgpt-in-thesis.html)
+- [For libraries and departments: checking thesis reference lists at scale](https://jvar.hornadamx.com/guides/library-check-thesis-references.html)
+- [Found an error in a published paper: how to report it properly](https://jvar.hornadamx.com/guides/report-error-published-paper.html)
+- [Where to publish a replication or a negative result](https://jvar.hornadamx.com/guides/publish-replication-negative-result.html)
+- [Can peer reviewers use ChatGPT? Confidentiality and the rules](https://jvar.hornadamx.com/guides/peer-reviewers-using-ai.html)
 
 ## Optional
 - [Topics for authors](https://jvar.hornadamx.com/topics.html): 120 research topics in scope
